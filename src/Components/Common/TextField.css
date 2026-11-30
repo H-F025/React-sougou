@@ -1,0 +1,50 @@
+/* 入力欄（TextField） */
+.field {
+  margin-bottom: 16px;
+}
+
+.field__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.field__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field__wrap input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.field__wrap input:focus {
+  border-color: #888;
+}
+
+
+/* 入力欄の中に入る目のマーク */
+.field__eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: #888;
+  cursor: pointer;
+  user-select: none;
+}
+
+.field__eye-icon:hover {
+  color: #333;
+}
