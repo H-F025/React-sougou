@@ -3,36 +3,52 @@ import { createSystem, defaultConfig, defineConfig, defineRecipe } from '@chakra
 
 // ボタンの共通デザイン定義
 const buttonRecipe = defineRecipe({
+  base: {
+    minW: '110px',
+    px: '22px',
+    py: '10px',
+    h: 'auto',
+    borderRadius: '8px',
+    borderWidth: '1px',
+    borderColor: 'transparent',
+    fontWeight: 'bold',
+    transition: 'opacity 0.15s',
+    _hover: {
+      opacity: 0.85,
+    },
+    _disabled: {
+      opacity: 0.45,
+      cursor: 'not-allowed',
+      _hover: { opacity: 0.45 },
+    },
+  },
   variants: {
     variant: {
+      // 緑（#127c63 に統一）
       save: {
-        bg: '#2e8b57', // アプリ共通の緑
-        color: 'white',
-        _hover: { bg: '#3cb371' },
-        _active: { bg: '#144718' },
+        bg: '#127c63',
+        color: '#fff',
       },
       add: {
-        bg: '#2e8b57',
-        color: 'white',
-        _hover: { bg: '#3cb371' },
-        _active: { bg: '#144718' },
+        bg: '#127c63',
+        color: '#fff',
       },
-      logout: {
-        bg: '#dc143c', // アプリ共通の赤
-        color: 'white',
-        _hover: { bg: '#b71c1c' },
-      },
+      // グレー（#808080 に統一）
       primary: {
-        bg: '#797979', // アプリ共通のグレー
-        color: 'white',
-        _hover: { bg: '#a9a9a9' },
+        bg: '#808080',
+        color: '#111',
       },
+      // 白枠（#333 に統一）
       secondary: {
-        bg: 'white',
-        color: '#424242',
-        borderWidth: '1px',
-        borderColor: '#bdbdbd',
-        _hover: { bg: '#f5f5f5' },
+        bg: '#fff',
+        color: '#333',
+        borderColor: '#333',
+      },
+      // 赤枠（#b42323 / #e05454 に統一）
+      logout: {
+        bg: '#fff',
+        color: '#b42323',
+        borderColor: '#e05454',
       },
     },
   },

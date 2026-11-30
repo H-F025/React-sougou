@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { AdminLayout } from '../../Components/Layout/AdminLayout';
 import { PAGE_SIZE } from '../../Constants';
 import './AdminListPage.css'
-import { ShopButton } from '../../Components/Common/ShopButton';
+import { AdminButton } from '../../Components/Common/AdminButton';
 
 // ===== 仮データ =====
 // ※ 後のPRで types / api（mockDb・shopApi）に置き換える
@@ -317,11 +317,7 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <ShopButton
-              label='＋ 新規店舗登録'
-              variant='add'
-              onClick={() => navigate('/admin/shops/new')}
-            />
+            <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
           </div>
 
           {/* 一覧表 */}
