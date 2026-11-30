@@ -29,4 +29,4 @@ export const AdminLoginPage = () => {
       </div>
     </div>
   );
-}
+};
