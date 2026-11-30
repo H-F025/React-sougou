@@ -4,6 +4,7 @@ import { AdminLayout } from '../../Components/Layout/AdminLayout';
 import { PAGE_SIZE } from '../../Constants';
 import './AdminListPage.css'
 import { AdminButton } from '../../Components/Common/AdminButton';
+import { Stat } from '../../Components/Admin/Stat';
 
 // ===== 仮データ =====
 // ※ 後のPRで types / api（mockDb・shopApi）に置き換える
@@ -243,22 +244,17 @@ export const ListPage = () => {
       setPage(1);
     };
 
-  const stats = [
-    { label: '提携店舗数', value: shops.length, tone: '' },
-    { label: 'マップ掲載中の店舗数', value: shops.filter((s) => s.isPublished).length, tone: 'green' },
-    { label: '非掲載店舗数', value: shops.filter((s) => !s.isPublished).length, tone: '' },
-    {
-      label: '店舗情報未登録の店舗数',
-      value: shops.filter((s) => !isShopInfoCompleted(s)).length,
-      tone: 'orange',
-    },
-  ];
+    const stats = {
+    total: shops.length,
+    published: shops.filter((s) => s.isPublished).length,
+    unpublished: shops.filter((s) => !s.isPublished).length,
+    incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
+  };
 
   // ※ ログアウト処理は useAuth を入れるPRで実装する
   const handleLogout = () => navigate('/admin/login');
 
-  // ===== ボタン・集計カード・空席状況は、後のPRでコンポーネントに切り出す =====
-  // ボタン → AdminButton / 集計カード → Stat / 空席状況 → VacancyCell
+  // ===== 空席状況は、後のPRで VacancyCell に切り出す =====
   return (
     <AdminLayout
       title={<h1>リスト</h1>}
@@ -268,14 +264,10 @@ export const ListPage = () => {
         <>
           {/* 集計カード */}
           <div className="stat-row">
-            {stats.map((stat) => (
-              <div key={stat.label} className="stat">
-                <span className="stat__label">{stat.label}</span>
-                <span className={`stat__value ${stat.tone ? `stat__value--${stat.tone}` : ''}`}>
-                  {stat.value}
-                </span>
-              </div>
-            ))}
+            <Stat label="提携店舗数" value={stats.total} />
+            <Stat label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Stat label="非掲載店舗数" value={stats.unpublished} />
+            <Stat label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
           {/* 絞り込み */}
