@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { LayoutGrid, LogOut, PanelTop } from 'lucide-react';
 import { NavLink } from 'react-router';
 import { APP_NAME } from '../../Constants';
+import './AdminLayout.css'
 
 type Props = {
   /** 各ページのメイン画面 */
