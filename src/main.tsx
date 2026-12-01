@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ShopProvider } from './Context/ShopProvider';
+import { ShopProvider } from './context/ShopProvider';
 import './index.css'
 import App from './App.tsx'
 
