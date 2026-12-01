@@ -1,4 +1,4 @@
-import { DAY_INDEX_TO_KEY } from '../constants';
+import { DAY_INDEX_TO_KEY, IMAGE_MAX_SIZE, IMAGE_QUALITY } from '../constants';
 import type { BusinessHour, Shop } from '../types';
 
 /** 住所から区を取り出す（管理者一覧の「所在地」「エリア」絞り込み用） */
@@ -14,10 +14,13 @@ export const getTodayHours = (hours: BusinessHour[], date = new Date()): Busines
 export const isClosedToday = (shop: Shop, date = new Date()): boolean =>
   getTodayHours(shop.businessHours, date)?.isHoliday ?? false;
 
+/** 月・日・時・分の桁数（"05" のように0埋めする） */
+const DATE_PART_DIGITS = 2;
+
 /** "2026/11/25 10:30" */
 export const formatDateTime = (iso: string): string => {
   const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, '0');
+  const pad = (n: number) => String(n).padStart(DATE_PART_DIGITS, '0');
   return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
@@ -26,7 +29,7 @@ export const isShopInfoCompleted = (shop: Shop): boolean =>
   Boolean(shop.genre && shop.address && shop.location && shop.seatTypes.length > 0);
 
 /** 画像を縮小して DataURL にする */
-export const resizeImage = (file: File, maxSize = 800, quality = 0.7): Promise<string> =>
+export const resizeImage = (file: File, maxSize = IMAGE_MAX_SIZE, quality = IMAGE_QUALITY): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('画像の読み込みに失敗しました'));

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { DEFAULT_BUSINESS_HOURS } from '../constants';
+import { DEFAULT_BUSINESS_HOURS, SHOP_ID_DIGITS } from '../constants';
 import { DUMMY_SHOPS } from '../data/dummyShops';
 import type { AdminShopInput, Shop } from '../types';
 import { ShopContext } from './ShopContext';
@@ -13,7 +13,7 @@ const now = () => new Date().toISOString();
 /** 店舗IDを採番 */
 const nextShopId = (shops: Shop[]): string => {
   const max = shops.reduce((m, s) => Math.max(m, Number(s.id.replace('A-', '')) || 0), 0);
-  return `A-${String(max + 1).padStart(3, '0')}`;
+  return `A-${String(max + 1).padStart(SHOP_ID_DIGITS, '0')}`;
 };
 
 export const ShopProvider = ({ app }: Props) => {

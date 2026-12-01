@@ -25,3 +25,20 @@ export const DEFAULT_BUSINESS_HOURS: BusinessHour[] = WEEKDAYS.map(({ key }) => 
   hours: '17:00~23:00',
   isHoliday: false,
 }));
+/** 時間の単位換算 */
+export const MS_PER_SECOND = 1000;
+export const SECONDS_PER_MINUTE = 60;
+export const MINUTES_PER_HOUR = 60;
+export const HOURS_PER_DAY = 24;
+export const MS_PER_MINUTE = MS_PER_SECOND * SECONDS_PER_MINUTE;
+export const MINUTES_PER_DAY = MINUTES_PER_HOUR * HOURS_PER_DAY;
+
+/** 店舗IDの数字部分の桁数（A-001） */
+export const SHOP_ID_DIGITS = 3;
+
+/** 仮パスワードの文字数 */
+export const TEMP_PASSWORD_LENGTH = 10;
+
+/** 画像の縮小設定（長辺の最大px / JPEG画質） */
+export const IMAGE_MAX_SIZE = 800;
+export const IMAGE_QUALITY = 0.7;

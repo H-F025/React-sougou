@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import './TextField.css'
 
+/** 目のアイコンの大きさ(px) */
+const EYE_ICON_SIZE = 18;
+
 type TextFieldProps = {
   label: string;
   type?: 'text' | 'email' | 'password';
@@ -52,7 +55,7 @@ export const TextField = ({
             }}
             aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
           >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            {showPassword ? <EyeOff size={EYE_ICON_SIZE} /> : <Eye size={EYE_ICON_SIZE} />}
           </span>
         )}
       </div>
