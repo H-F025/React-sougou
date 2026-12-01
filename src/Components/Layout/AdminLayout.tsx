@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
-import { APP_NAME } from '../../Constants';
-import './AdminLayout.css'
+import { APP_NAME } from '../../constants';
+import './AdminLayout.css';
 
 type Props = {
   /** 各ページのメイン画面 */

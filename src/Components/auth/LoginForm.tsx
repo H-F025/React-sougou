@@ -1,6 +1,6 @@
 import { useState, type FormEvent, } from 'react';
-import { ShopButton } from '../Common/ShopButton';
-import { TextField } from '../Common/TextField';
+import { ShopButton } from '../common/ShopButton';
+import { TextField } from '../common/TextField';
 import './LoginForm.css'
 
 type Props = {
