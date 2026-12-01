@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { AdminLayout } from '../../Components/Layout/AdminLayout';
-import { PAGE_SIZE } from '../../Constants';
+import { Link, useNavigate } from 'react-router';
+import { AdminLayout } from '../../Components/layout/AdminLayout';
+import { PAGE_SIZE } from '../../constants';
 import './AdminListPage.css'
-import { AdminButton } from '../../Components/Common/AdminButton';
-import { Stat } from '../../Components/Admin/Stat';
+import { AdminButton } from '../../Components/common/AdminButton';
+import { Status } from '../../Components/admin/Status';
 
 // ===== 仮データ =====
 // ※ 後のPRで types / api（mockDb・shopApi）に置き換える
@@ -244,7 +244,7 @@ export const ListPage = () => {
       setPage(1);
     };
 
-    const stats = {
+    const status = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
@@ -263,11 +263,11 @@ export const ListPage = () => {
       content={
         <>
           {/* 集計カード */}
-          <div className="stat-row">
-            <Stat label="提携店舗数" value={stats.total} />
-            <Stat label="マップ掲載中の店舗数" value={stats.published} tone="green" />
-            <Stat label="非掲載店舗数" value={stats.unpublished} />
-            <Stat label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
+          <div className="status-row">
+            <Status label="提携店舗数" value={status.total} />
+            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
+            <Status label="非掲載店舗数" value={status.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
           </div>
 
           {/* 絞り込み */}
@@ -309,7 +309,9 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
+              <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
+                <AdminButton label="＋ 新規店舗登録" />
+              </Link>
           </div>
 
           {/* 一覧表 */}
@@ -407,7 +409,6 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
-                末尾
               </button>
             </div>
           </div>
