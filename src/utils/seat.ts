@@ -1,4 +1,4 @@
-import type { SeatType, Shop } from '../Types';
+import type { SeatType, Shop } from '../types';
 
 /** 総座席数（席数・卓数の合計） */
 export const countTotalSeats = (seatTypes: SeatType[]): number =>

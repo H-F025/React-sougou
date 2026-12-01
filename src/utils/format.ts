@@ -1,4 +1,4 @@
-import { DAY_INDEX_TO_KEY } from '../Constants';
+import { DAY_INDEX_TO_KEY } from '../constants';
 import type { BusinessHour, Shop } from '../types';
 
 /** 住所から区を取り出す（管理者一覧の「所在地」「エリア」絞り込み用） */

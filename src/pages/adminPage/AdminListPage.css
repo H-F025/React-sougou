@@ -1,29 +1,29 @@
 /* ===== 集計カード ===== */
-.stat-row {
+.status-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 16px;
 }
-.stat {
+.status {
   padding: 16px;
   background: #fff;
   border: 1px solid #e2e6ea;
   border-radius: 12px;
 }
-.stat__label {
+.status__label {
   display: block;
   font-size: 11px;
   color: #6b7380;
 }
-.stat__value {
+.status__value {
   font-size: 26px;
   font-weight: 700;
 }
-.stat__value--green {
+.status__value--green {
   color: #157a3f;
 }
-.stat__value--orange {
+.status__value--orange {
   color: #c2620a;
 }
 
@@ -154,7 +154,7 @@
   .admin-sidebar {
     display: none;
   }
-  .stat-row {
+  .status-row {
     grid-template-columns: repeat(2, 1fr);
   }
   .filters {
