@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AdminButton } from '../../Components/Common/AdminButton';
-import { Stat } from '../../Components/Admin/Stat';
-import { AdminLayout } from '../../Components/Layout/AdminLayout';
-import { PAGE_SIZE } from '../../Constants';
-import { useShops } from '../../Hooks/useShops';
-import { extractArea, isShopInfoCompleted } from '../../Utils/format';
-import { countVacantSeats } from '../../Utils/seat';
+import { Stat } from '../../Components/admin/Stat';
+import { AdminButton } from '../../Components/common/AdminButton';
+import { AdminLayout } from '../../Components/layout/AdminLayout';
+import { PAGE_SIZE } from '../../constants';
+import { useShops } from '../../hooks/useShops';
+import { extractArea, isShopInfoCompleted } from '../../utils/format';
+import { countVacantSeats } from '../../utils/seat';
 import './AdminListPage.css';
 
 type RegFilter = 'all' | 'registered' | 'pending';

@@ -1,6 +1,6 @@
 //  店舗の初期データ（仮データ）
-import { DEFAULT_BUSINESS_HOURS } from '../Constants';
-import type { BusinessHour, SeatType, Shop } from '../Types';
+import { DEFAULT_BUSINESS_HOURS } from '../constants';
+import type { BusinessHour, SeatType, Shop } from '../types';
 
 const minutesAgo = (min: number) => new Date(Date.now() - min * 60000).toISOString();
 
