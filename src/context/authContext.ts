@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 import type { AdminSession, ShopSession, ShopSignUpInput } from '../types';
 
+
 export type AuthContextValue = {
   /** ログイン中の店舗（未ログインなら null） */
   shopSession: ShopSession | null;

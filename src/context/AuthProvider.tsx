@@ -3,6 +3,7 @@ import { DUMMY_ADMINS, DUMMY_SHOP_ACCOUNTS } from '../data/dummyAccounts';
 import { useShops } from '../hooks/useShops';
 import type { AdminSession, ShopAccount, ShopSession, ShopSignUpInput } from '../types';
 import { AuthContext } from './authContext';
+import { TEMP_PASSWORD_LENGTH } from '../constants';
 
 type Props = {
   app: ReactNode;
@@ -11,7 +12,7 @@ type Props = {
 /** 仮パスワードを発行 */
 const generateTempPassword = (): string => {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-  return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  return Array.from({ length: TEMP_PASSWORD_LENGTH }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
 };
 
 export const AuthProvider = ({ app }: Props) => {
