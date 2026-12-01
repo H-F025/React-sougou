@@ -1,5 +1,5 @@
 import { DAY_INDEX_TO_KEY } from '../Constants';
-import type { BusinessHour, Shop } from '../Types';
+import type { BusinessHour, Shop } from '../types';
 
 /** 住所から区を取り出す（管理者一覧の「所在地」「エリア」絞り込み用） */
 export const extractArea = (address: string): string => {

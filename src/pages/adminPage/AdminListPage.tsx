@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AdminButton } from '../../Components/Common/AdminButton';
-import { Stat } from '../../Components/Admin/Stat';
-import { AdminLayout } from '../../Components/Layout/AdminLayout';
+import { AdminButton } from '../../Components/common/AdminButton';
+import { Status } from '../../Components/admin/Status';
+import { VacancyCell } from '../../Components/admin/VacancyCell';
+import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../Constants';
-import { useShops } from '../../Hooks/useShops';
-import { extractArea, isShopInfoCompleted } from '../../Utils/format';
-import { countVacantSeats } from '../../Utils/seat';
+import { useShops } from '../../hooks/useShops';
+import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import './AdminListPage.css';
 
 type RegFilter = 'all' | 'registered' | 'pending';
@@ -63,7 +63,6 @@ export const ListPage = () => {
     incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
   };
 
-  // ===== 空席状況は、後のPRで VacancyCell に切り出す =====
   return (
     <AdminLayout
       title={<h1>リスト</h1>}
@@ -72,10 +71,10 @@ export const ListPage = () => {
       content={
         <>
           <div className="stat-row">
-            <Stat label="提携店舗数" value={stats.total} />
-            <Stat label="マップ掲載中の店舗数" value={stats.published} tone="green" />
-            <Stat label="非掲載店舗数" value={stats.unpublished} />
-            <Stat label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
           <div className="filters">
@@ -165,13 +164,7 @@ export const ListPage = () => {
                       )}
                     </td>
                     <td>
-                      {shop.seatTypes.length === 0 ? (
-                        <span className="badge badge--gray">—</span>
-                      ) : countVacantSeats(shop.seatTypes) > 0 ? (
-                        <span className="badge badge--vacant">空席{countVacantSeats(shop.seatTypes)}</span>
-                      ) : (
-                        <span className="badge badge--full">満席</span>
-                      )}
+                      <VacancyCell shop={shop} />
                     </td>
                   </tr>
                 ))}
@@ -209,7 +202,6 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
-                末尾
               </button>
             </div>
           </div>

@@ -6,7 +6,7 @@ type Props = {
 };
 
 /** 集計カード */
-export const Stat = ({ label, value, tone }: Props) => (
+export const Status = ({ label, value, tone }: Props) => (
   <div className="stat">
     <span className="stat__label">{label}</span>
     <span className={`stat__value ${tone ? `stat__value--${tone}` : ''}`}>{value}</span>

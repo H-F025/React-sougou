@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
-import { AdminLoginPage } from './Pages/Admin/AdminLoginPage';
-import { ListPage } from './Pages/Admin/AdminListPage';
-import { NotFoundPage } from './Pages/Admin/NotFoundPage';
+import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
+import { ListPage } from './pages/adminPage/AdminListPage';
+import { NotFoundPage } from './pages/adminPage/NotFoundPage';
 import { ChakraProvider } from '@chakra-ui/react';
 import { system } from './theme';
 
