@@ -7,6 +7,7 @@ import { PAGE_SIZE } from '../../constants';
 import { useShops } from '../../hooks/useShops';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import { AdminButton } from '../../Components/common/AdminButton';
+import { useAuth } from '../../hooks/useAuth';
 import './AdminListPage.css';
 
 type RegFilter = 'all' | 'registered' | 'pending';
@@ -14,6 +15,7 @@ type PubFilter = 'all' | 'published' | 'unpublished';
 
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
+  const { adminSession, logoutAdmin } = useAuth();
   const { shops } = useShops();
   const navigate = useNavigate();
   const [keyword, setKeyword] = useState('');
@@ -53,7 +55,10 @@ export const ListPage = () => {
     };
 
   // ※ ログアウト処理・管理者名は useAuth を入れるPRで実装する
-  const handleLogout = () => navigate('/admin/login');
+  const handleLogout = () => {
+    logoutAdmin();
+    navigate('/admin/login');
+  };
 
   const status = {
     total: shops.length,
@@ -65,7 +70,7 @@ export const ListPage = () => {
   return (
     <AdminLayout
       title={<h1>リスト</h1>}
-      adminName="田中"
+      adminName={adminSession?.name ?? '管理者'}
       onLogout={handleLogout}
       content={
         <>

@@ -1,20 +1,21 @@
-import { useNavigate } from 'react-router';
+import { Navigate, useNavigate } from 'react-router';
 import { LoginForm } from '../../Components/auth/LoginForm';
 import { APP_NAME } from '../../constants';
-import './AdminLoginPage.css'
+import { useAuth } from '../../hooks/useAuth';
+import './AdminLoginPage.css';
 
-/* 管理者ログイン画面 */
+/** 管理者ログイン画面 */
 export const AdminLoginPage = () => {
+  const { adminSession, loginAdmin } = useAuth();
   const navigate = useNavigate();
 
+  // ログイン済みなら一覧へ
+  if (adminSession) return <Navigate to="/admin/list" replace />;
+
   const handleAdminLogin = async (email: string, password: string) => {
-    // 仮のログイン判定（後で useAuth / authApi に置き換え）
-    if (email === 'admin@example.com' && password === 'admin1234') {
-      alert('管理者ログインに成功しました！（次は一覧画面へ遷移します）');
-      navigate('/admin/list');
-    } else {
-      throw new Error('メールアドレスまたはパスワードが正しくありません');
-    }
+    // 失敗時は loginAdmin が Error を throw → LoginForm がエラー表示
+    await loginAdmin(email, password);
+    navigate('/admin/list');
   };
 
   return (
@@ -29,4 +30,4 @@ export const AdminLoginPage = () => {
       </div>
     </div>
   );
-}
+};

@@ -1,9 +1,23 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
-import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
+import type { ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import './index.css';
+import { useAuth } from './hooks/useAuth';
 import { ListPage } from './pages/adminPage/AdminListPage';
+import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
-import { ChakraProvider } from '@chakra-ui/react';
+import type { Role } from './types';
 import { system } from './theme';
+import { ChakraProvider } from '@chakra-ui/react';
+
+/** ログインしていない / 権限が違う場合はログイン画面へ */
+const RequireRole = ({ role, page }: { role: Role; page: ReactNode }) => {
+  const { shopSession, adminSession } = useAuth();
+  const loggedIn = role === 'shop' ? shopSession : adminSession;
+  if (!loggedIn) {
+    return <Navigate to={role === 'shop' ? '/shop/login' : '/admin/login'} replace />;
+  }
+  return page;
+};
 
 export const App = () => (
   <ChakraProvider value={system}>
@@ -11,7 +25,8 @@ export const App = () => (
       <Routes>
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/admin/list" element={<ListPage />} />
+        <Route path="/admin/list" element={<RequireRole role="admin" page={<ListPage />} />} />
+
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
