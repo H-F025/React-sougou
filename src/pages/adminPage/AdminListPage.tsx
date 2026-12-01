@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Status } from '../../components/admin/Status';
-import { VacancyCell } from '../../components/admin/VacancyCell';
-import { AdminLayout } from '../../components/layout/AdminLayout';
+import { Status } from '../../Components/admin/Status';
+import { VacancyCell } from '../../Components/admin/VacancyCell';
+import { AdminButton } from '../../Components/common/AdminButton';
+import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
+import { useAuth } from '../../hooks/useAuth';
 import { useShops } from '../../hooks/useShops';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
-import { AdminButton } from '../../components/common/AdminButton';
-import { useAuth } from '../../hooks/useAuth';
 import './AdminListPage.css';
 
 type RegFilter = 'all' | 'registered' | 'pending';
