@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { useNavigate } from 'react-router';
-import { Stat } from '../../Components/admin/Stat';
+import { Status } from '../../Components/admin/Status';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
@@ -14,9 +15,8 @@ type PubFilter = 'all' | 'published' | 'unpublished';
 
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
-  const navigate = useNavigate();
   const { shops } = useShops();
-
+  const navigate = useNavigate();
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
   const [reg, setReg] = useState<RegFilter>('all');
@@ -72,10 +72,10 @@ export const ListPage = () => {
       content={
         <>
           <div className="stat-row">
-            <Stat label="提携店舗数" value={stats.total} />
-            <Stat label="マップ掲載中の店舗数" value={stats.published} tone="green" />
-            <Stat label="非掲載店舗数" value={stats.unpublished} />
-            <Stat label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
           <div className="filters">
@@ -116,7 +116,9 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
+            <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
+              <AdminButton label="＋ 新規店舗登録" />
+            </Link>
           </div>
 
           <div className="table-wrap">
