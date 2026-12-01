@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Status } from '../../Components/admin/Status';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
@@ -56,12 +55,12 @@ export const ListPage = () => {
   // ※ ログアウト処理・管理者名は useAuth を入れるPRで実装する
   const handleLogout = () => navigate('/admin/login');
 
-  const stats = {
-    total: shops.length,
-    published: shops.filter((s) => s.isPublished).length,
-    unpublished: shops.filter((s) => !s.isPublished).length,
-    incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
-  };
+    const status = {
+      total: shops.length,
+      published: shops.filter((s) => s.isPublished).length,
+      unpublished: shops.filter((s) => !s.isPublished).length,
+      incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
+    };
 
   // ===== 空席状況は、後のPRで VacancyCell に切り出す =====
   return (
@@ -71,13 +70,16 @@ export const ListPage = () => {
       onLogout={handleLogout}
       content={
         <>
-          <div className="stat-row">
-            <Status label="提携店舗数" value={stats.total} />
-            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
-            <Status label="非掲載店舗数" value={stats.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
+
+          {/* 集計カード */}
+          <div className="status-row">
+            <Status label="提携店舗数" value={status.total} />
+            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
+            <Status label="非掲載店舗数" value={status.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
           </div>
 
+          {/* 絞り込み */}
           <div className="filters">
             <input
               className="filters__input filters__search"
@@ -116,11 +118,12 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
-              <AdminButton label="＋ 新規店舗登録" />
-            </Link>
+              <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
+                <AdminButton label="＋ 新規店舗登録" />
+              </Link>
           </div>
 
+          {/* 一覧表 */}
           <div className="table-wrap">
             <table className="table">
               <thead>
@@ -142,45 +145,50 @@ export const ListPage = () => {
                     </td>
                   </tr>
                 )}
-                {pageItems.map((shop) => (
-                  <tr
-                    key={shop.id}
-                    className="table__row"
-                    onClick={() => navigate(`/admin/shops/${shop.id}`)}
-                  >
-                    <td>{shop.id}</td>
-                    <td>{shop.name}</td>
-                    <td>{shop.genre || '—'}</td>
-                    <td>{extractArea(shop.address) || '—'}</td>
-                    <td>
-                      {shop.accountStatus === 'registered' ? (
-                        <span className="badge badge--vacant">登録済み</span>
-                      ) : (
-                        <span className="badge badge--pending">審査中</span>
-                      )}
-                    </td>
-                    <td>
-                      {shop.isPublished ? (
-                        <span className="badge badge--vacant">掲載中</span>
-                      ) : (
-                        <span className="badge badge--gray">非掲載</span>
-                      )}
-                    </td>
-                    <td>
-                      {shop.seatTypes.length === 0 ? (
-                        <span className="badge badge--gray">—</span>
-                      ) : countVacantSeats(shop.seatTypes) > 0 ? (
-                        <span className="badge badge--vacant">空席{countVacantSeats(shop.seatTypes)}</span>
-                      ) : (
-                        <span className="badge badge--full">満席</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+
+                {pageItems.map((shop) => {
+                  const vacant = countVacantSeats(shop.seatTypes);
+                  return (
+                    <tr
+                      key={shop.id}
+                      className="table__row"
+                      onClick={() => navigate(`/admin/shops/${shop.id}`)}
+                    >
+                      <td>{shop.id}</td>
+                      <td>{shop.name}</td>
+                      <td>{shop.genre || '—'}</td>
+                      <td>{extractArea(shop.address) || '—'}</td>
+                      <td>
+                        {shop.accountStatus === 'registered' ? (
+                          <span className="badge badge--vacant">登録済み</span>
+                        ) : (
+                          <span className="badge badge--pending">審査中</span>
+                        )}
+                      </td>
+                      <td>
+                        {shop.isPublished ? (
+                          <span className="badge badge--vacant">掲載中</span>
+                        ) : (
+                          <span className="badge badge--gray">非掲載</span>
+                        )}
+                      </td>
+                      <td>
+                        {shop.seatTypes.length === 0 ? (
+                          <span className="badge badge--gray">—</span>
+                        ) : vacant > 0 ? (
+                          <span className="badge badge--vacant">空席{vacant}</span>
+                        ) : (
+                          <span className="badge badge--full">満席</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
+          {/* ページ切り替え */}
           <div className="pagination">
             <span className="hint">
               {filtered.length}件中 {filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–
@@ -211,7 +219,6 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
-                末尾
               </button>
             </div>
           </div>
