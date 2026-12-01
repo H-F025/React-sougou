@@ -21,7 +21,10 @@ export const ShopProvider = ({ app }: Props) => {
 
   const getShop = (id: string) => shops.find((s) => s.id === id);
 
-  const createShop = (input: AdminShopInput): Shop => {
+    const createShop = (
+    input: AdminShopInput,
+    accountStatus: Shop['accountStatus'] = 'registered',
+  ): Shop => {
     if (shops.some((s) => s.email === input.email)) {
       throw new Error('このメールアドレスはすでに登録されています');
     }
@@ -40,14 +43,15 @@ export const ShopProvider = ({ app }: Props) => {
       location: null,
       seatTypes: [],
       seatsUpdatedAt: null,
-      accountStatus: 'registered', // 管理者が登録した店舗は審査不要
-      approvedAt: createdAt,
+      accountStatus,
+      approvedAt: accountStatus === 'registered' ? createdAt : null,
       createdAt,
       updatedAt: createdAt,
     };
     setShops((prev) => [...prev, shop]);
     return shop;
   };
+
 
   const updateShop = (id: string, patch: Partial<Shop>) => {
     setShops((prev) =>
