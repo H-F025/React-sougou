@@ -124,7 +124,7 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
+            <AdminButton label="＋ 新規店舗登録" to="/admin/shops/new" />
           </div>
 
           {/* 一覧表 */}
