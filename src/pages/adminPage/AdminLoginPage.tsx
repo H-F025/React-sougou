@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router';
 import { LoginForm } from '../../Components/auth/LoginForm';
 import { APP_NAME } from '../../constants';
-import './AdminLoginPage.css';
+import './AdminLoginPage.css'
 
 /* 管理者ログイン画面 */
 export const AdminLoginPage = () => {
