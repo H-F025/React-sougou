@@ -29,24 +29,11 @@
   width: 100%;
   height: 40px;
   margin-top: 12px;
-  background-color: #999999;
-  color: #222222;
   border: none;
-  border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s;
-}
-
-.login-form .btn:hover:not(:disabled) {
-  background-color: #888888;
-}
-
-.login-form .btn:disabled {
-  background-color: #cccccc;
-  color: #666666;
-  cursor: not-allowed;
 }
 
 /* フォーム下部リンク */

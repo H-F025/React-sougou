@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
+import { Button, type ButtonProps } from '@chakra-ui/react';
+
+type ButtonVariant = 'save' | 'add' | 'logout' | 'primary' | 'secondary';
 
 type Props = {
   label: ReactNode;
   onClick?: () => void;
   /** save=緑 / add=緑 / delete=赤 / primary=グレー(ログイン等) / secondary=白枠 */
-  variant?: 'save' | 'add' | 'delete' | 'primary' | 'secondary';
+  variant?: ButtonVariant;
   type?: 'button' | 'submit';
   /** 送信中などクリックさせたくない時（多重送信防止） */
   disabled?: boolean;
@@ -19,13 +22,16 @@ export const ShopButton = ({
   type = 'button',
   disabled = false,
   fullWidth = false,
-}: Props) => (
-  <button
-    type={type}
-    className={`btn btn--${variant} ${fullWidth ? 'btn--full' : ''}`}
-    onClick={onClick}
-    disabled={disabled}
-  >
-    {label}
-  </button>
-);
+}: Props) => {
+  return (
+    <Button
+      type={type}
+      variant={variant as ButtonProps['variant']}
+      onClick={onClick}
+      disabled={disabled}
+      w={fullWidth ? 'full' : undefined}
+    >
+      {label}
+    </Button>
+  );
+};

@@ -1,11 +1,12 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { AdminLoginPage } from './Pages/Admin/AdminLoginPage';
-import { ListPage } from './Pages/Admin/ListPage';
+import { ListPage } from './Pages/Admin/AdminListPage';
 import { NotFoundPage } from './Pages/Admin/NotFoundPage';
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
+import { ChakraProvider } from '@chakra-ui/react';
+import { system } from './theme';
 
 export const App = () => (
-  <ChakraProvider  value={defaultSystem}>
+  <ChakraProvider value={system}>
     <BrowserRouter>
       <Routes>
         {/* 管理者 */}
