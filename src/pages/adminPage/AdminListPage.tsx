@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Status } from '../../Components/admin/Status';
-import { VacancyCell } from '../../Components/admin/VacancyCell';
 import { AdminButton } from '../../Components/common/AdminButton';
+import { Status } from '../../Components/admin/Status';
+import { VacancyCell } from '../../components/admin/VacancyCell';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
-import { useAuth } from '../../hooks/useAuth';
 import { useShops } from '../../hooks/useShops';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import './AdminListPage.css';
@@ -13,14 +12,11 @@ import './AdminListPage.css';
 type RegFilter = 'all' | 'registered' | 'pending';
 type PubFilter = 'all' | 'published' | 'unpublished';
 
-/** 一覧表の見出し（列数は COLUMNS.length で数える） */
-const COLUMNS = ['店舗ID', '店舗名', 'ジャンル', '所在地', '登録状況', '掲載状況', '空席状況'];
-
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
-  const { adminSession, logoutAdmin } = useAuth();
-  const { shops } = useShops();
   const navigate = useNavigate();
+  const { shops } = useShops();
+
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
   const [reg, setReg] = useState<RegFilter>('all');
@@ -57,12 +53,10 @@ export const ListPage = () => {
       setPage(1);
     };
 
-  const handleLogout = () => {
-    logoutAdmin();
-    navigate('/admin/login');
-  };
+  // ※ ログアウト処理・管理者名は useAuth を入れるPRで実装する
+  const handleLogout = () => navigate('/admin/login');
 
-  const status = {
+  const stats = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
@@ -71,21 +65,18 @@ export const ListPage = () => {
 
   return (
     <AdminLayout
-      title={<h1>リスト</h1>}
-      adminName={adminSession?.name ?? '管理者'}
+      title="リスト"
+      adminName="田中"
       onLogout={handleLogout}
       content={
         <>
-
-          {/* 集計カード */}
-          <div className="status-row">
-            <Status label="提携店舗数" value={status.total} />
-            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
-            <Status label="非掲載店舗数" value={status.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
+          <div className="stat-row">
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
-          {/* 絞り込み */}
           <div className="filters">
             <input
               className="filters__input filters__search"
@@ -124,23 +115,26 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-            <AdminButton label="＋ 新規店舗登録" to="/admin/shops/new" />
+            <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
           </div>
 
-          {/* 一覧表 */}
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
-                  {COLUMNS.map((col) => (
-                    <th key={col}>{col}</th>
-                  ))}
+                  <th>店舗ID</th>
+                  <th>店舗名</th>
+                  <th>ジャンル</th>
+                  <th>所在地</th>
+                  <th>登録状況</th>
+                  <th>掲載状況</th>
+                  <th>空席状況</th>
                 </tr>
               </thead>
               <tbody>
                 {pageItems.length === 0 && (
                   <tr>
-                    <td colSpan={COLUMNS.length} className="empty">
+                    <td colSpan={7} className="empty">
                       該当する店舗はありません
                     </td>
                   </tr>
@@ -178,29 +172,12 @@ export const ListPage = () => {
             </table>
           </div>
 
-          {/* ページ切り替え */}
           <div className="pagination">
             <span className="hint">
               {filtered.length}件中 {filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–
               {Math.min(currentPage * PAGE_SIZE, filtered.length)}件を表示
             </span>
             <div className="pagination__pages">
-              <button
-                type="button"
-                className="page-btn"
-                disabled={currentPage === 1}
-                onClick={() => setPage(1)}
-              >
-                «
-              </button>
-              <button
-                type="button"
-                className="page-btn"
-                disabled={currentPage === 1}
-                onClick={() => setPage(currentPage - 1)}
-              >
-                ‹
-              </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <button
                   key={n}
@@ -225,7 +202,7 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
-                »
+                末尾
               </button>
             </div>
           </div>
