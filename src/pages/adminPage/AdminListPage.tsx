@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { AdminButton } from '../../Components/common/AdminButton';
 import { Status } from '../../Components/admin/Status';
 import { VacancyCell } from '../../Components/admin/VacancyCell';
-import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
@@ -21,6 +21,7 @@ export const ListPage = () => {
   const { adminSession, logoutAdmin } = useAuth();
   const { shops } = useShops();
   const navigate = useNavigate();
+
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
   const [reg, setReg] = useState<RegFilter>('all');
@@ -62,7 +63,7 @@ export const ListPage = () => {
     navigate('/admin/login');
   };
 
-  const status = {
+  const stats = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
@@ -71,21 +72,18 @@ export const ListPage = () => {
 
   return (
     <AdminLayout
-      title={<h1>リスト</h1>}
+      title="リスト"
       adminName={adminSession?.name ?? '管理者'}
       onLogout={handleLogout}
       content={
         <>
-
-          {/* 集計カード */}
-          <div className="status-row">
-            <Status label="提携店舗数" value={status.total} />
-            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
-            <Status label="非掲載店舗数" value={status.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
+          <div className="stat-row">
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
-          {/* 絞り込み */}
           <div className="filters">
             <input
               className="filters__input filters__search"
@@ -127,7 +125,6 @@ export const ListPage = () => {
             <AdminButton label="＋ 新規店舗登録" to="/admin/shops/new" />
           </div>
 
-          {/* 一覧表 */}
           <div className="table-wrap">
             <table className="table">
               <thead>
@@ -178,7 +175,6 @@ export const ListPage = () => {
             </table>
           </div>
 
-          {/* ページ切り替え */}
           <div className="pagination">
             <span className="hint">
               {filtered.length}件中 {filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–

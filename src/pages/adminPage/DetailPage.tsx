@@ -40,7 +40,7 @@ export const DetailPage = () => {
 
   return (
     <AdminLayout
-      title={
+      header={
         <div className="header-back">
           <Link to="/admin/list">‹ 一覧へ戻る</Link>
           <h1>店舗詳細・{id}</h1>

@@ -1,4 +1,3 @@
-// AdminButton.tsx
 import { Button, type ButtonProps } from '@chakra-ui/react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -62,4 +61,4 @@ export const AdminButton = ({
       {label}
     </Button>
   );
-};
+}

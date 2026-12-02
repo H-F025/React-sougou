@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { AuthContext } from '../context/authContext';
+import { AuthContext } from '../contexts/authContext';
 
 /** ログイン状態の管理 */
 export const useAuth = () => {
