@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { Status } from '../../Components/admin/Status';
-import { VacancyCell } from '../../components/admin/VacancyCell';
+import { VacancyCell } from '../../Components/admin/VacancyCell';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
+import { useAuth } from '../../hooks/useAuth';
 import { useShops } from '../../hooks/useShops';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import './AdminListPage.css';
@@ -12,10 +13,14 @@ import './AdminListPage.css';
 type RegFilter = 'all' | 'registered' | 'pending';
 type PubFilter = 'all' | 'published' | 'unpublished';
 
+/** 一覧表の見出し（列数は COLUMNS.length で数える） */
+const COLUMNS = ['店舗ID', '店舗名', 'ジャンル', '所在地', '登録状況', '掲載状況', '空席状況'];
+
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
-  const navigate = useNavigate();
+  const { adminSession, logoutAdmin } = useAuth();
   const { shops } = useShops();
+  const navigate = useNavigate();
 
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
@@ -53,8 +58,10 @@ export const ListPage = () => {
       setPage(1);
     };
 
-  // ※ ログアウト処理・管理者名は useAuth を入れるPRで実装する
-  const handleLogout = () => navigate('/admin/login');
+  const handleLogout = () => {
+    logoutAdmin();
+    navigate('/admin/login');
+  };
 
   const stats = {
     total: shops.length,
@@ -66,7 +73,7 @@ export const ListPage = () => {
   return (
     <AdminLayout
       title="リスト"
-      adminName="田中"
+      adminName={adminSession?.name ?? '管理者'}
       onLogout={handleLogout}
       content={
         <>
@@ -122,19 +129,15 @@ export const ListPage = () => {
             <table className="table">
               <thead>
                 <tr>
-                  <th>店舗ID</th>
-                  <th>店舗名</th>
-                  <th>ジャンル</th>
-                  <th>所在地</th>
-                  <th>登録状況</th>
-                  <th>掲載状況</th>
-                  <th>空席状況</th>
+                  {COLUMNS.map((col) => (
+                    <th key={col}>{col}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {pageItems.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="empty">
+                    <td colSpan={COLUMNS.length} className="empty">
                       該当する店舗はありません
                     </td>
                   </tr>
@@ -178,6 +181,22 @@ export const ListPage = () => {
               {Math.min(currentPage * PAGE_SIZE, filtered.length)}件を表示
             </span>
             <div className="pagination__pages">
+              <button
+                type="button"
+                className="page-btn"
+                disabled={currentPage === 1}
+                onClick={() => setPage(1)}
+              >
+                «
+              </button>
+              <button
+                type="button"
+                className="page-btn"
+                disabled={currentPage === 1}
+                onClick={() => setPage(currentPage - 1)}
+              >
+                ‹
+              </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <button
                   key={n}
@@ -202,7 +221,7 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
-                末尾
+                »
               </button>
             </div>
           </div>

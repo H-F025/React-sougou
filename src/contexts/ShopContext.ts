@@ -7,7 +7,7 @@ export type ShopContextValue = {
   /** 1店舗を取得（見つからなければ undefined） */
   getShop: (id: string) => Shop | undefined;
   /** 管理者が提携店舗を直接登録（登録済みにする） */
-  createShop: (input: AdminShopInput) => Shop;
+  createShop: (input: AdminShopInput, accountStatus?: Shop['accountStatus']) => Shop;
   /** 店舗情報を更新（基本情報・営業情報・座席など共通） */
   updateShop: (id: string, patch: Partial<Shop>) => void;
   /** 店舗を削除 */

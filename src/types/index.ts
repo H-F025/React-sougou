@@ -69,3 +69,24 @@ export type ShopSignUpInput = {
   managerName: string;
   password: string;
 };
+
+
+// ===== ログイン =====
+/** 店舗のログイン情報（仮データ） */
+export type ShopAccount = {
+  shopId: string;
+  email: string;
+  password: string;
+};
+
+export type AdminAccount = {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+};
+
+/** ログイン状態（店舗用と管理者用を別々に持つので、同じブラウザで両方にログインできる） */
+export type ShopSession = { shopId: string };
+export type AdminSession = { adminId: string; name: string };
+export type Role = 'shop' | 'admin';
