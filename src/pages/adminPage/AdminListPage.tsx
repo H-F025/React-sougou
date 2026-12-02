@@ -72,7 +72,7 @@ export const ListPage = () => {
 
   return (
     <AdminLayout
-      header={<h1>リスト</h1>}
+      title="リスト"
       adminName={adminSession?.name ?? '管理者'}
       onLogout={handleLogout}
       content={
