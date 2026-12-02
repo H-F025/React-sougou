@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
+import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { Status } from '../../Components/admin/Status';
-import { PAGE_SIZE } from '../../constants';
-import './AdminListPage.css'
-import { AdminButton } from '../../Components/common/AdminButton';
+import { PAGE_SIZE } from '../../Constants';
 
 // ===== 仮データ =====
-// ※ 後のPRで types / api（mockDb・shopApi）に置き換える
+// ※ 後のPRで types / utils / context（useShops）に置き換える
 
 type SeatType = {
   id: string;
@@ -38,8 +37,8 @@ const seat = (id: string, name: string, capacity: number, total: number, inUse: 
 
 const DUMMY_SHOPS: Shop[] = [
   {
-    id: 'A-001',
-    name: '焼き鳥居酒屋 太郎',
+    id: 'ST-0012',
+    name: '焼き鳥居酒屋',
     genre: '居酒屋',
     address: '東京都渋谷区恵比寿1-2-3',
     accountStatus: 'registered',
@@ -52,8 +51,8 @@ const DUMMY_SHOPS: Shop[] = [
     ],
   },
   {
-    id: 'A-002',
-    name: '洋食屋 二郎',
+    id: 'ST-0031',
+    name: '洋食堂 みなと',
     genre: '',
     address: '東京都港区芝5-1-1',
     accountStatus: 'pending',
@@ -62,8 +61,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'A-003',
-    name: 'ラーメン三郎',
+    id: 'ST-0045',
+    name: 'ラーメン風神',
     genre: 'ラーメン',
     address: '東京都渋谷区恵比寿西1-4-1',
     accountStatus: 'registered',
@@ -72,8 +71,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 10, 7)],
   },
   {
-    id: 'A-004',
-    name: 'イタリアン 四郎',
+    id: 'ST-0052',
+    name: 'イタリアン ベラヴィスタ',
     genre: '',
     address: '東京都目黒区三田1-1-1',
     accountStatus: 'pending',
@@ -82,8 +81,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'A-005',
-    name: '焼肉五郎',
+    id: 'ST-0058',
+    name: '焼肉たろう',
     genre: '焼肉',
     address: '東京都豊島区南池袋1-1-1',
     accountStatus: 'registered',
@@ -92,8 +91,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(4人)', 4, 8, 3)],
   },
   {
-    id: 'A-006',
-    name: 'カフェ・ROKUROU',
+    id: 'ST-0063',
+    name: 'カフェ・ソレイユ',
     genre: 'カフェ',
     address: '東京都中央区銀座1-1-1',
     accountStatus: 'registered',
@@ -102,8 +101,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 4, 1), seat('s2', 'テーブル(2人)', 2, 6, 3)],
   },
   {
-    id: 'A-007',
-    name: '和食処 七郎',
+    id: 'ST-0071',
+    name: '和食処 心',
     genre: '和食',
     address: '東京都台東区浅草1-1-1',
     accountStatus: 'registered',
@@ -112,8 +111,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 6, 6)],
   },
   {
-    id: 'A-008',
-    name: 'Bar eight',
+    id: 'ST-0080',
+    name: 'Bar Nocturne',
     genre: 'その他',
     address: '東京都渋谷区恵比寿南1-5-5',
     accountStatus: 'registered',
@@ -122,8 +121,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 8, 8)],
   },
   {
-    id: 'A-009',
-    name: '炉端 九郎',
+    id: 'ST-0085',
+    name: '恵比寿 炉端',
     genre: '居酒屋',
     address: '東京都渋谷区恵比寿1-8-1',
     accountStatus: 'registered',
@@ -132,8 +131,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 8, 2), seat('s2', 'テーブル(4人)', 4, 4, 1)],
   },
   {
-    id: 'A-010',
-    name: 'ビストロ 十',
+    id: 'ST-0090',
+    name: 'ビストロ エビス',
     genre: '洋食',
     address: '東京都渋谷区恵比寿南1-2-10',
     accountStatus: 'registered',
@@ -142,8 +141,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(2人)', 2, 5, 5), seat('s2', 'テーブル(4人)', 4, 3, 3)],
   },
   {
-    id: 'A-011',
-    name: '鮨 十一',
+    id: 'ST-0093',
+    name: '鮨 はなぶさ',
     genre: '',
     address: '東京都渋谷区広尾1-1-1',
     accountStatus: 'registered',
@@ -152,8 +151,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'A-012',
-    name: 'カフェ 12',
+    id: 'ST-0095',
+    name: 'カフェ ミモザ',
     genre: 'カフェ',
     address: '東京都新宿区新宿3-1-1',
     accountStatus: 'registered',
@@ -162,8 +161,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(2人)', 2, 6, 2)],
   },
   {
-    id: 'A-013',
-    name: '串カツ 十三郎',
+    id: 'ST-0098',
+    name: '串カツ 二代目',
     genre: '居酒屋',
     address: '東京都港区新橋2-1-1',
     accountStatus: 'registered',
@@ -172,8 +171,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 12, 5)],
   },
   {
-    id: 'A-014',
-    name: 'そば処 としろう',
+    id: 'ST-0101',
+    name: 'そば処 一休',
     genre: '和食',
     address: '東京都渋谷区恵比寿4-1-1',
     accountStatus: 'registered',
@@ -244,17 +243,17 @@ export const ListPage = () => {
       setPage(1);
     };
 
-    const status = {
+    const stats = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
     incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
-  };
+    };
 
   // ※ ログアウト処理は useAuth を入れるPRで実装する
   const handleLogout = () => navigate('/admin/login');
 
-  // ===== 空席状況は、後のPRで VacancyCell に切り出す =====
+  // ===== ボタン・集計カード・空席状況は、後のPRでコンポーネントに切り出す =====
   return (
     <AdminLayout
       title={<h1>リスト</h1>}
@@ -263,11 +262,11 @@ export const ListPage = () => {
       content={
         <>
           {/* 集計カード */}
-          <div className="status-row">
-            <Status label="提携店舗数" value={status.total} />
-            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
-            <Status label="非掲載店舗数" value={status.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
+          <div className="stat-row">
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
           {/* 絞り込み */}
@@ -309,9 +308,7 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-              <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
-                <AdminButton label="＋ 新規店舗登録" />
-              </Link>
+              <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
           </div>
 
           {/* 一覧表 */}
@@ -409,6 +406,7 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
+                末尾
               </button>
             </div>
           </div>

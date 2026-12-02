@@ -1,0 +1,19 @@
+import { createContext } from 'react';
+import type { AdminShopInput, Shop } from '../Types';
+
+export type ShopContextValue = {
+  /** 全店舗 */
+  shops: Shop[];
+  /** 1店舗を取得（見つからなければ undefined） */
+  getShop: (id: string) => Shop | undefined;
+  /** 管理者が提携店舗を直接登録（登録済みにする） */
+  createShop: (input: AdminShopInput) => Shop;
+  /** 店舗情報を更新（基本情報・営業情報・座席など共通） */
+  updateShop: (id: string, patch: Partial<Shop>) => void;
+  /** 店舗を削除 */
+  deleteShop: (id: string) => void;
+  /** 審査を承認（審査中 → 登録済み） */
+  approveShop: (id: string) => void;
+};
+
+export const ShopContext = createContext<ShopContextValue | null>(null);
