@@ -37,8 +37,8 @@ const seat = (id: string, name: string, capacity: number, total: number, inUse: 
 
 const DUMMY_SHOPS: Shop[] = [
   {
-    id: 'ST-0012',
-    name: '焼き鳥居酒屋',
+    id: 'A-001',
+    name: '焼き鳥居酒屋 太郎',
     genre: '居酒屋',
     address: '東京都渋谷区恵比寿1-2-3',
     accountStatus: 'registered',
@@ -51,8 +51,8 @@ const DUMMY_SHOPS: Shop[] = [
     ],
   },
   {
-    id: 'ST-0031',
-    name: '洋食堂 みなと',
+    id: 'A-002',
+    name: '洋食堂 次郎',
     genre: '',
     address: '東京都港区芝5-1-1',
     accountStatus: 'pending',
@@ -61,8 +61,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'ST-0045',
-    name: 'ラーメン風神',
+    id: 'A-003',
+    name: 'ラーメン三郎',
     genre: 'ラーメン',
     address: '東京都渋谷区恵比寿西1-4-1',
     accountStatus: 'registered',
@@ -71,8 +71,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 10, 7)],
   },
   {
-    id: 'ST-0052',
-    name: 'イタリアン ベラヴィスタ',
+    id: 'A-004',
+    name: 'イタリアン 四郎',
     genre: '',
     address: '東京都目黒区三田1-1-1',
     accountStatus: 'pending',
@@ -81,8 +81,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'ST-0058',
-    name: '焼肉たろう',
+    id: 'A-005',
+    name: '焼肉五郎',
     genre: '焼肉',
     address: '東京都豊島区南池袋1-1-1',
     accountStatus: 'registered',
@@ -91,8 +91,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(4人)', 4, 8, 3)],
   },
   {
-    id: 'ST-0063',
-    name: 'カフェ・ソレイユ',
+    id: 'A-006',
+    name: 'カフェ・ROKUROU',
     genre: 'カフェ',
     address: '東京都中央区銀座1-1-1',
     accountStatus: 'registered',
@@ -101,8 +101,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 4, 1), seat('s2', 'テーブル(2人)', 2, 6, 3)],
   },
   {
-    id: 'ST-0071',
-    name: '和食処 心',
+    id: 'A-007',
+    name: '和食処 七郎',
     genre: '和食',
     address: '東京都台東区浅草1-1-1',
     accountStatus: 'registered',
@@ -111,8 +111,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 6, 6)],
   },
   {
-    id: 'ST-0080',
-    name: 'Bar Nocturne',
+    id: 'A-008',
+    name: 'Bar eight',
     genre: 'その他',
     address: '東京都渋谷区恵比寿南1-5-5',
     accountStatus: 'registered',
@@ -121,8 +121,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 8, 8)],
   },
   {
-    id: 'ST-0085',
-    name: '恵比寿 炉端',
+    id: 'A-009',
+    name: '炉端 九郎',
     genre: '居酒屋',
     address: '東京都渋谷区恵比寿1-8-1',
     accountStatus: 'registered',
@@ -131,8 +131,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 8, 2), seat('s2', 'テーブル(4人)', 4, 4, 1)],
   },
   {
-    id: 'ST-0090',
-    name: 'ビストロ エビス',
+    id: 'A-010',
+    name: 'ビストロ 十',
     genre: '洋食',
     address: '東京都渋谷区恵比寿南1-2-10',
     accountStatus: 'registered',
@@ -141,8 +141,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(2人)', 2, 5, 5), seat('s2', 'テーブル(4人)', 4, 3, 3)],
   },
   {
-    id: 'ST-0093',
-    name: '鮨 はなぶさ',
+    id: 'A-011',
+    name: '鮨 十一',
     genre: '',
     address: '東京都渋谷区広尾1-1-1',
     accountStatus: 'registered',
@@ -151,8 +151,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [],
   },
   {
-    id: 'ST-0095',
-    name: 'カフェ ミモザ',
+    id: 'A-012',
+    name: 'カフェ 12',
     genre: 'カフェ',
     address: '東京都新宿区新宿3-1-1',
     accountStatus: 'registered',
@@ -161,8 +161,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'テーブル(2人)', 2, 6, 2)],
   },
   {
-    id: 'ST-0098',
-    name: '串カツ 二代目',
+    id: 'A-013',
+    name: '串カツ 十三郎',
     genre: '居酒屋',
     address: '東京都港区新橋2-1-1',
     accountStatus: 'registered',
@@ -171,8 +171,8 @@ const DUMMY_SHOPS: Shop[] = [
     seatTypes: [seat('s1', 'カウンター', 1, 12, 5)],
   },
   {
-    id: 'ST-0101',
-    name: 'そば処 一休',
+    id: 'A-014',
+    name: 'そば処 としろう',
     genre: '和食',
     address: '東京都渋谷区恵比寿4-1-1',
     accountStatus: 'registered',
