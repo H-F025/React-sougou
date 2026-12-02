@@ -38,7 +38,7 @@ export const DetailPage = () => {
 
   return (
     <AdminLayout
-      title={
+      header={
         <div className="header-back">
           <Link to="/admin/list">‹ 一覧へ戻る</Link>
           <h1>店舗詳細・{id}</h1>
@@ -78,7 +78,7 @@ export const DetailPage = () => {
                     label="編集する"
                     to={`/admin/shops/${shop.id}/edit`}
                     variant="create"
-                    w="120px"
+                    className="detail-edit-btn"
                   />
                 </div>
 
