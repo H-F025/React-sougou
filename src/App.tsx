@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import './index.css';
 import { useAuth } from './hooks/useAuth';
 import { ListPage } from './pages/adminPage/AdminListPage';
+import { AdminRegistrationPage } from './pages/adminPage/AdminRegistrationPage';
 import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
 import type { Role } from './types';
@@ -27,7 +28,15 @@ export const App = () => (
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/list" element={<RequireRole role="admin" page={<ListPage />} />} />
+        <Route
+          path="/admin/shops/new"
+          element={<RequireRole role="admin" page={<AdminRegistrationPage key="new" />} />}
+        />
         <Route path="/admin/shops/:id" element={<RequireRole role="admin" page={<DetailPage />} />} />
+        <Route
+          path="/admin/shops/:id/edit"
+          element={<RequireRole role="admin" page={<AdminRegistrationPage key="edit" />} />}
+        />
 
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
