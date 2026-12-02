@@ -116,3 +116,10 @@ p {
 .hint {
   margin-top: 8px;
 }
+
+.card__actions .detail-edit-btn {
+  width: 120px;
+  height: 40px;
+  font-size: 14px;
+  border-radius: 6px;
+}

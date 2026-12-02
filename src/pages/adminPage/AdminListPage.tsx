@@ -63,7 +63,7 @@ export const ListPage = () => {
     navigate('/admin/login');
   };
 
-  const stats = {
+  const status = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
@@ -77,11 +77,11 @@ export const ListPage = () => {
       onLogout={handleLogout}
       content={
         <>
-          <div className="stat-row">
-            <Status label="提携店舗数" value={stats.total} />
-            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
-            <Status label="非掲載店舗数" value={stats.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
+          <div className="status-row">
+            <Status label="提携店舗数" value={status.total} />
+            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
+            <Status label="非掲載店舗数" value={status.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
           </div>
 
           <div className="filters">

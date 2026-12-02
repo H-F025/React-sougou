@@ -14,6 +14,7 @@ type Props = {
   type?: 'button' | 'submit';
   disabled?: boolean;
   fullWidth?: boolean;
+  className?: string;
 };
 
 const VARIANT_MAP = {
@@ -33,10 +34,12 @@ export const AdminButton = ({
   type = 'button',
   disabled = false,
   fullWidth = false,
+  className,
 }: Props) => {
   const common = {
     variant: VARIANT_MAP[variant] as ButtonProps['variant'],
-    w: fullWidth ? 'full' : w,
+    ...(fullWidth ? { w: 'full' } : {}),
+    className,
     _hover:
       variant === 'danger'
         ? {

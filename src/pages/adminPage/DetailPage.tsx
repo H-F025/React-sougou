@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Info } from '../../Components/admin/Info';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
@@ -8,10 +9,7 @@ import { formatDateTime, isShopInfoCompleted } from '../../utils/format';
 import { countTotalSeats, countVacantSeats } from '../../utils/seat';
 import './DetailPage.css';
 
-/**
- * 提携店舗詳細表示画面
- * ※ 項目名 + 値（dt/dd）の部分は、後のPRで Info に切り出す
- */
+// 提携店舗詳細表示画面
 export const DetailPage = () => {
   const { id = '' } = useParams();
   const { adminSession, logoutAdmin } = useAuth();
@@ -40,12 +38,8 @@ export const DetailPage = () => {
 
   return (
     <AdminLayout
-      header={
-        <div className="header-back">
-          <Link to="/admin/list">‹ 一覧へ戻る</Link>
-          <h1>店舗詳細・{id}</h1>
-        </div>
-      }
+      title={`店舗詳細・${id}`}
+      backTo="/admin/list"
       adminName={adminSession?.name ?? ''}
       onLogout={() => {
         logoutAdmin();
@@ -60,51 +54,27 @@ export const DetailPage = () => {
             <div className="detail-grid">
               <section className="card">
                 <h2 className="card__title">店舗基本情報</h2>
-                <dl className="info-grid">
-                  <div>
-                    <dt>店舗ID</dt>
-                    <dd>{shop.id || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>店舗名</dt>
-                    <dd className="is-strong">{shop.name || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>ジャンル</dt>
-                    <dd>{shop.genre || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>電話番号</dt>
-                    <dd>{shop.phone || '—'}</dd>
-                  </div>
-                  <div className="info-grid__wide">
-                    <dt>住所</dt>
-                    <dd>{`${shop.address} ${shop.building}`.trim() || '—'}</dd>
-                  </div>
-                  <div className="info-grid__wide">
-                    <dt>予約サイトURL</dt>
-                    <dd>{shop.reservationUrl || '—'}</dd>
-                  </div>
-                </dl>
+                  <dl className="info-grid">
+                    <Info label="店舗ID" value={shop.id} />
+                    <Info label="店舗名" value={shop.name} strong />
+                    <Info label="ジャンル" value={shop.genre} />
+                    <Info label="電話番号" value={shop.phone} />
+                    <Info label="住所" value={`${shop.address} ${shop.building}`.trim()} wide />
+                    <Info label="予約サイトURL" value={shop.reservationUrl} wide />
+                  </dl>
 
                 <h2 className="card__title card__title--border">店舗担当者情報</h2>
-                <dl className="info-grid">
-                  <div>
-                    <dt>担当者名</dt>
-                    <dd>{shop.managerName || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>メールアドレス</dt>
-                    <dd>{shop.email || '—'}</dd>
-                  </div>
-                </dl>
+                  <dl className="info-grid">
+                    <Info label="担当者名" value={shop.managerName} />
+                    <Info label="メールアドレス" value={shop.email} />
+                  </dl>
 
                 <div className="card__actions">
                   <AdminButton
                     label="編集する"
                     to={`/admin/shops/${shop.id}/edit`}
                     variant="create"
-                    w="120px"
+                    className="detail-edit-btn"
                   />
                 </div>
 
