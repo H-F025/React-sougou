@@ -1,8 +1,14 @@
 //  店舗の初期データ（仮データ）
-import { DEFAULT_BUSINESS_HOURS } from '../Constants';
-import type { BusinessHour, SeatType, Shop } from '../Types';
+import { DEFAULT_BUSINESS_HOURS, MINUTES_PER_DAY, MINUTES_PER_HOUR, MS_PER_MINUTE } from '../constants';
+import type { BusinessHour, SeatType, Shop } from '../types';
 
-const minutesAgo = (min: number) => new Date(Date.now() - min * 60000).toISOString();
+const minutesAgo = (min: number) => new Date(Date.now() - min * MS_PER_MINUTE).toISOString();
+const daysAgo = (days: number) => minutesAgo(days * MINUTES_PER_DAY);
+
+/** ダミー店舗の登録日・承認日・最終更新（何日前／何分前か） */
+const DUMMY_CREATED_DAYS_AGO = 30;
+const DUMMY_APPROVED_DAYS_AGO = 29;
+const DUMMY_UPDATED_MINUTES_AGO = MINUTES_PER_HOUR;
 
 const hours = (weekday: string, weekend: string, holiday?: BusinessHour['day']): BusinessHour[] =>
   DEFAULT_BUSINESS_HOURS.map((h) => ({
@@ -37,9 +43,9 @@ const baseShop = (partial: Partial<Shop> & Pick<Shop, 'id' | 'name'>): Shop => (
   seatTypes: [],
   seatsUpdatedAt: null,
   accountStatus: 'registered',
-  approvedAt: minutesAgo(60 * 24 * 29),
-  createdAt: minutesAgo(60 * 24 * 30),
-  updatedAt: minutesAgo(60),
+  approvedAt: daysAgo(DUMMY_APPROVED_DAYS_AGO),
+  createdAt: daysAgo(DUMMY_CREATED_DAYS_AGO),
+  updatedAt: minutesAgo(DUMMY_UPDATED_MINUTES_AGO),
   ...partial,
 });
 

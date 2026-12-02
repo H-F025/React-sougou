@@ -1,3 +1,4 @@
+import { HOURS_PER_DAY, MINUTES_PER_HOUR, MS_PER_MINUTE } from '../constants';
 import type { SeatType, Shop } from '../types';
 
 /** 総座席数（席数・卓数の合計） */
@@ -31,10 +32,10 @@ export const getVacancyStatus = (shop: Shop, isClosedToday: boolean): VacancySta
 /** 「2分前に更新」のような相対時間 */
 export const formatUpdatedAgo = (iso: string | null, now = Date.now()): string => {
   if (!iso) return '未更新';
-  const diffMin = Math.floor((now - new Date(iso).getTime()) / 60000);
+  const diffMin = Math.floor((now - new Date(iso).getTime()) / MS_PER_MINUTE);
   if (diffMin < 1) return 'たった今更新';
-  if (diffMin < 60) return `${diffMin}分前に更新`;
-  const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) return `${diffHour}時間前に更新`;
-  return `${Math.floor(diffHour / 24)}日前に更新`;
+  if (diffMin < MINUTES_PER_HOUR) return `${diffMin}分前に更新`;
+  const diffHour = Math.floor(diffMin / MINUTES_PER_HOUR);
+  if (diffHour < HOURS_PER_DAY) return `${diffHour}時間前に更新`;
+  return `${Math.floor(diffHour / HOURS_PER_DAY)}日前に更新`;
 };
