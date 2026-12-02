@@ -1,18 +1,3 @@
-/* ===== 管理者用ボタン ===== */
-.btn--admin-create {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 22px;
-  border: none;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btn--admin-create:hover {
-  opacity: 0.85;
-}
-
 /* ===== 集計カード ===== */
 .stat-row {
   display: grid;
