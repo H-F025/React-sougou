@@ -7,7 +7,7 @@ type Props = {
   /** 各ページのメイン画面 */
   content: ReactNode;
   /** ヘッダーの見出し（「リスト」「< 一覧へ戻る 店舗詳細」など） */
-  title: ReactNode;
+  title: string;
   adminName: string;
   onLogout: () => void;
 };
