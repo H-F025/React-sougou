@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, Link } from 'react-router';
 import { APP_NAME } from '../../constants';
 import './AdminLayout.css';
 
@@ -9,6 +9,7 @@ type Props = {
   /** ヘッダーの見出し（「リスト」「< 一覧へ戻る 店舗詳細」など） */
   title: ReactNode;
   adminName: string;
+  backTo?: string;
   onLogout: () => void;
 };
 
@@ -16,7 +17,7 @@ type Props = {
 const navClass = ({ isActive }: { isActive: boolean }) => `admin-nav ${isActive ? 'is-active' : ''}`;
 
 /** 管理者画面の共通レイアウト：サイドバー + ヘッダー */
-export const AdminLayout = ({ content, title, adminName, onLogout }: Props) => (
+export const AdminLayout = ({ content, title, adminName, backTo, onLogout }: Props) => (
   <div className="admin-layout">
     {/* サイドバー */}
     <aside className="admin-sidebar">
@@ -39,10 +40,15 @@ export const AdminLayout = ({ content, title, adminName, onLogout }: Props) => (
     <div className="admin-body">
       {/* ヘッダー */}
       <header className="admin-header">
-        <div className="admin-header__title">{title}</div>
-        <div className="admin-header__user">
-          管理者 {adminName}
-          <span className="admin-header__avatar">管</span>
+        <div className="admin-header__title">
+          {backTo ? (
+            <div className="header-back">
+              <Link to={backTo}>‹ 一覧へ戻る</Link>
+              <h1>{title}</h1>
+            </div>
+          ) : (
+            <h1>{title}</h1>
+          )}
         </div>
       </header>
 
