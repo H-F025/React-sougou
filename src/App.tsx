@@ -8,6 +8,7 @@ import { NotFoundPage } from './pages/adminPage/NotFoundPage';
 import type { Role } from './types';
 import { system } from './theme';
 import { ChakraProvider } from '@chakra-ui/react';
+import { DetailPage } from './pages/adminPage/DetailPage';
 
 /** ログインしていない / 権限が違う場合はログイン画面へ */
 const RequireRole = ({ role, page }: { role: Role; page: ReactNode }) => {
@@ -26,6 +27,7 @@ export const App = () => (
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/list" element={<RequireRole role="admin" page={<ListPage />} />} />
+        <Route path="/admin/shops/:id" element={<RequireRole role="admin" page={<DetailPage />} />} />
 
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
