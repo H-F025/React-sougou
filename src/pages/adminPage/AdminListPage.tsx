@@ -1,21 +1,212 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { Status } from '../../Components/admin/Status';
+import { useNavigate } from 'react-router';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
-import { PAGE_SIZE } from '../../constants';
-import { useShops } from '../../hooks/useShops';
-import { extractArea, isShopInfoCompleted } from '../../utils/format';
-import { countVacantSeats } from '../../utils/seat';
-import './AdminListPage.css';
+import { Status } from '../../Components/admin/Status';
+import { PAGE_SIZE } from '../../Constants';
+
+// ===== 仮データ =====
+// ※ 後のPRで types / utils / context（useShops）に置き換える
+
+type SeatType = {
+  id: string;
+  name: string;
+  capacity: number; // 1単位あたりの人数（カウンター=1, 4人テーブル=4）
+  total: number; // 席数（卓数）
+  inUse: number; // 利用中の数
+};
+
+type Shop = {
+  id: string;
+  name: string;
+  genre: string;
+  address: string;
+  accountStatus: 'pending' | 'registered'; // 審査中 / 登録済み
+  isPublished: boolean; // 一般顧客向けマップに掲載するか
+  location: { lat: number; lng: number } | null;
+  seatTypes: SeatType[];
+};
+
+const seat = (id: string, name: string, capacity: number, total: number, inUse: number): SeatType => ({
+  id,
+  name,
+  capacity,
+  total,
+  inUse,
+});
+
+const DUMMY_SHOPS: Shop[] = [
+  {
+    id: 'A-001',
+    name: '焼き鳥居酒屋 太郎',
+    genre: '居酒屋',
+    address: '東京都渋谷区恵比寿1-2-3',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6478, lng: 139.7112 },
+    seatTypes: [
+      seat('s1', 'カウンター', 1, 6, 4),
+      seat('s2', 'テーブル(4人)', 4, 3, 2),
+      seat('s3', '個室(6人)', 6, 2, 2),
+    ],
+  },
+  {
+    id: 'A-002',
+    name: '洋食堂 次郎',
+    genre: '',
+    address: '東京都港区芝5-1-1',
+    accountStatus: 'pending',
+    isPublished: false,
+    location: null,
+    seatTypes: [],
+  },
+  {
+    id: 'A-003',
+    name: 'ラーメン三郎',
+    genre: 'ラーメン',
+    address: '東京都渋谷区恵比寿西1-4-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6462, lng: 139.7093 },
+    seatTypes: [seat('s1', 'カウンター', 1, 10, 7)],
+  },
+  {
+    id: 'A-004',
+    name: 'イタリアン 四郎',
+    genre: '',
+    address: '東京都目黒区三田1-1-1',
+    accountStatus: 'pending',
+    isPublished: false,
+    location: null,
+    seatTypes: [],
+  },
+  {
+    id: 'A-005',
+    name: '焼肉五郎',
+    genre: '焼肉',
+    address: '東京都豊島区南池袋1-1-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.7289, lng: 139.7111 },
+    seatTypes: [seat('s1', 'テーブル(4人)', 4, 8, 3)],
+  },
+  {
+    id: 'A-006',
+    name: 'カフェ・ROKUROU',
+    genre: 'カフェ',
+    address: '東京都中央区銀座1-1-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6745, lng: 139.7695 },
+    seatTypes: [seat('s1', 'カウンター', 1, 4, 1), seat('s2', 'テーブル(2人)', 2, 6, 3)],
+  },
+  {
+    id: 'A-007',
+    name: '和食処 七郎',
+    genre: '和食',
+    address: '東京都台東区浅草1-1-1',
+    accountStatus: 'registered',
+    isPublished: false,
+    location: { lat: 35.7118, lng: 139.7967 },
+    seatTypes: [seat('s1', 'カウンター', 1, 6, 6)],
+  },
+  {
+    id: 'A-008',
+    name: 'Bar eight',
+    genre: 'その他',
+    address: '東京都渋谷区恵比寿南1-5-5',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6457, lng: 139.7107 },
+    seatTypes: [seat('s1', 'カウンター', 1, 8, 8)],
+  },
+  {
+    id: 'A-009',
+    name: '炉端 九郎',
+    genre: '居酒屋',
+    address: '東京都渋谷区恵比寿1-8-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6473, lng: 139.7088 },
+    seatTypes: [seat('s1', 'カウンター', 1, 8, 2), seat('s2', 'テーブル(4人)', 4, 4, 1)],
+  },
+  {
+    id: 'A-010',
+    name: 'ビストロ 十',
+    genre: '洋食',
+    address: '東京都渋谷区恵比寿南1-2-10',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6454, lng: 139.7096 },
+    seatTypes: [seat('s1', 'テーブル(2人)', 2, 5, 5), seat('s2', 'テーブル(4人)', 4, 3, 3)],
+  },
+  {
+    id: 'A-011',
+    name: '鮨 十一',
+    genre: '',
+    address: '東京都渋谷区広尾1-1-1',
+    accountStatus: 'registered',
+    isPublished: false,
+    location: null,
+    seatTypes: [],
+  },
+  {
+    id: 'A-012',
+    name: 'カフェ 12',
+    genre: 'カフェ',
+    address: '東京都新宿区新宿3-1-1',
+    accountStatus: 'registered',
+    isPublished: false,
+    location: { lat: 35.6909, lng: 139.7041 },
+    seatTypes: [seat('s1', 'テーブル(2人)', 2, 6, 2)],
+  },
+  {
+    id: 'A-013',
+    name: '串カツ 十三郎',
+    genre: '居酒屋',
+    address: '東京都港区新橋2-1-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6662, lng: 139.7583 },
+    seatTypes: [seat('s1', 'カウンター', 1, 12, 5)],
+  },
+  {
+    id: 'A-014',
+    name: 'そば処 としろう',
+    genre: '和食',
+    address: '東京都渋谷区恵比寿4-1-1',
+    accountStatus: 'registered',
+    isPublished: true,
+    location: { lat: 35.6449, lng: 139.7128 },
+    seatTypes: [seat('s1', 'テーブル(4人)', 4, 5, 2)],
+  },
+];
+
+// ===== 計算用の関数 =====
+// ※ 後のPRで utils（format・seat）に移す
+
+/** 住所から区を取り出す（「所在地」「エリア」絞り込み用） */
+const extractArea = (address: string): string => {
+  const match = address.match(/(?:東京都)?([^都道府県\s]+?[区市町村])/);
+  return match ? match[1] : '';
+};
+
+/** 店舗情報の登録が完了しているか（ジャンル・住所・位置・座席が揃っている） */
+const isShopInfoCompleted = (shop: Shop): boolean =>
+  Boolean(shop.genre && shop.address && shop.location && shop.seatTypes.length > 0);
+
+/** 空席数 */
+const countVacantSeats = (seatTypes: SeatType[]): number =>
+  seatTypes.reduce((sum, s) => sum + s.total - s.inUse, 0);
 
 type RegFilter = 'all' | 'registered' | 'pending';
 type PubFilter = 'all' | 'published' | 'unpublished';
 
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
-  const { shops } = useShops();
   const navigate = useNavigate();
+
+  const shops = DUMMY_SHOPS;
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
   const [reg, setReg] = useState<RegFilter>('all');
@@ -52,17 +243,17 @@ export const ListPage = () => {
       setPage(1);
     };
 
-  // ※ ログアウト処理・管理者名は useAuth を入れるPRで実装する
-  const handleLogout = () => navigate('/admin/login');
-
-  const status = {
+    const stats = {
     total: shops.length,
     published: shops.filter((s) => s.isPublished).length,
     unpublished: shops.filter((s) => !s.isPublished).length,
     incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
-  };
+    };
 
-  // ===== 空席状況は、後のPRで VacancyCell に切り出す =====
+  // ※ ログアウト処理は useAuth を入れるPRで実装する
+  const handleLogout = () => navigate('/admin/login');
+
+  // ===== ボタン・集計カード・空席状況は、後のPRでコンポーネントに切り出す =====
   return (
     <AdminLayout
       title={<h1>リスト</h1>}
@@ -70,13 +261,12 @@ export const ListPage = () => {
       onLogout={handleLogout}
       content={
         <>
-
           {/* 集計カード */}
-          <div className="status-row">
-            <Status label="提携店舗数" value={status.total} />
-            <Status label="マップ掲載中の店舗数" value={status.published} tone="green" />
-            <Status label="非掲載店舗数" value={status.unpublished} />
-            <Status label="店舗情報未登録の店舗数" value={status.incomplete} tone="orange" />
+          <div className="stat-row">
+            <Status label="提携店舗数" value={stats.total} />
+            <Status label="マップ掲載中の店舗数" value={stats.published} tone="green" />
+            <Status label="非掲載店舗数" value={stats.unpublished} />
+            <Status label="店舗情報未登録の店舗数" value={stats.incomplete} tone="orange" />
           </div>
 
           {/* 絞り込み */}
@@ -118,9 +308,7 @@ export const ListPage = () => {
               <option value="unpublished">非掲載</option>
             </select>
             <div className="filters__spacer" />
-              <Link to="/admin/shops/new" style={{ textDecoration: 'none' }}>
-                <AdminButton label="＋ 新規店舗登録" />
-              </Link>
+              <AdminButton label="＋ 新規店舗登録" onClick={() => navigate('/admin/shops/new')} />
           </div>
 
           {/* 一覧表 */}
@@ -145,7 +333,6 @@ export const ListPage = () => {
                     </td>
                   </tr>
                 )}
-
                 {pageItems.map((shop) => {
                   const vacant = countVacantSeats(shop.seatTypes);
                   return (
@@ -219,6 +406,7 @@ export const ListPage = () => {
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(totalPages)}
               >
+                末尾
               </button>
             </div>
           </div>

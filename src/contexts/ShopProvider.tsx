@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import { DEFAULT_BUSINESS_HOURS } from '../constants';
+import { DEFAULT_BUSINESS_HOURS } from '../Constants';
 import { DUMMY_SHOPS } from '../data/dummyShops';
-import type { AdminShopInput, Shop } from '../types';
+import type { AdminShopInput, Shop } from '../Types';
 import { ShopContext } from './ShopContext.ts';
 
 type Props = {

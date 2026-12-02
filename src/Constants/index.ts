@@ -1,4 +1,4 @@
-import type { BusinessHour, Genre, WeekdayKey } from '../types';
+import type { BusinessHour, Genre, WeekdayKey } from '../Types';
 
 export const APP_NAME = '飲食店リアルタイム空席確認アプリ';
 

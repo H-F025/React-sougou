@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { AdminShopInput, Shop } from '../types';
+import type { AdminShopInput, Shop } from '../Types';
 
 export type ShopContextValue = {
   /** 全店舗 */
