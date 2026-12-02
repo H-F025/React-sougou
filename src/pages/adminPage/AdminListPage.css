@@ -1,0 +1,163 @@
+/* ===== 集計カード ===== */
+.status-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.status {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 12px;
+}
+.status__label {
+  display: block;
+  font-size: 11px;
+  color: #6b7380;
+}
+.status__value {
+  font-size: 26px;
+  font-weight: 700;
+}
+.status__value--green {
+  color: #157a3f;
+}
+.status__value--orange {
+  color: #c2620a;
+}
+
+/* ===== 絞り込み ===== */
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filters__input {
+  padding: 8px 12px;
+  border: 1px solid #e2e6ea;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+.filters__search {
+  min-width: 240px;
+}
+.filters__spacer {
+  flex: 1;
+}
+
+/* ===== 一覧表 ===== */
+.table-wrap {
+  background: #fff;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  color: #6b7380;
+  background: #f8f9fb;
+}
+.table td {
+  padding: 12px;
+  border-top: 1px solid #f0f2f4;
+}
+.table__row {
+  cursor: pointer;
+}
+.table__row:hover,
+.table__row:focus {
+  background: #f5faf7;
+  outline: none;
+}
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: #6b7380;
+}
+
+/* ===== バッジ ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge--vacant {
+  background: #d7f5e3;
+  color: #157a3f;
+}
+.badge--full {
+  background: #ffc9c9;
+  color: #b42323;
+}
+.badge--gray {
+  background: #eef1f4;
+  color: #4b5563;
+}
+.badge--pending {
+  background: #dcdcff;
+  color: #3b3bb3;
+}
+
+/* ===== ページ切り替え ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.hint {
+  font-size: 12px;
+  color: #6b7380;
+}
+.pagination__pages {
+  display: flex;
+  gap: 6px;
+}
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #e2e6ea;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.page-btn.is-active {
+  background: #127c63;
+  color: #fff;
+  border-color: #127c63;
+}
+
+/* ===== タブレット幅以下 ===== */
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    display: none;
+  }
+  .status-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+}
