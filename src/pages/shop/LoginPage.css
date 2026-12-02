@@ -1,0 +1,40 @@
+/* ===== 店舗ログイン・新規登録の画面 ===== */
+.center-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.auth-card {
+  width: min(650px, 100%);
+  height: min(680px, 100%);
+  padding: 32px 48px;
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 20px;
+}
+.auth-card--wide {
+  width: min(640px, 100%);
+}
+.auth-card__brand {
+  padding: 12px;
+  margin: 0 auto 12px;
+  width: min(500px, 100%);
+  background: #b8b8b8;
+  text-align: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.auth-card__title {
+  text-align: center;
+  font-size: 18px;
+}
+.auth-card__sub {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7380;
+  margin: 6px 0 20px;
+}
+.auth-card--wide .btn {
+  margin-top: 16px;
+}
