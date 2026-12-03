@@ -1,10 +1,10 @@
-import preview from '../../.storybook/preview';
+import preview from '../../../.storybook/preview';
 
 import { fn } from 'storybook/test';
 
-import { AdminButton } from '../Components/common/AdminButton';
+import { AdminButton } from './AdminButton';
 import { ChakraProvider } from '@chakra-ui/react';
-import { system } from '../theme';
+import { system } from '../../theme';
 
 /** 店舗詳細ページで使っている AdminButton */
 const meta = preview.meta({
