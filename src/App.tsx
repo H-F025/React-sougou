@@ -9,7 +9,7 @@ import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
 import { LoginPage } from './pages/shop/LoginPage';
 import type { Role } from './types';
-import { system } from './theme';
+import { customTheme } from './theme';
 import { ChakraProvider } from '@chakra-ui/react';
 import { DetailPage } from './pages/adminPage/DetailPage';
 
@@ -24,7 +24,7 @@ const RequireRole = ({ role, page }: { role: Role; page: ReactNode }) => {
 };
 
 export const App = () => (
-  <ChakraProvider value={system}>
+  <ChakraProvider value={customTheme}>
     <BrowserRouter>
       <Routes>
         {/* 店舗（タブレット） */}

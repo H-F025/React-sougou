@@ -1,4 +1,3 @@
-// src/theme.ts
 import { createSystem, defaultConfig, defineConfig, defineRecipe } from '@chakra-ui/react';
 
 // ボタンの共通デザイン定義
@@ -62,4 +61,4 @@ const config = defineConfig({
   },
 });
 
-export const system = createSystem(defaultConfig, config);
+export const customTheme = createSystem(defaultConfig, config);

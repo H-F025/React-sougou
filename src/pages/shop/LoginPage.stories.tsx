@@ -4,7 +4,7 @@ import { ChakraProvider } from '@chakra-ui/react';
 import { LoginPage } from './LoginPage';
 import { AuthProvider } from '../../contexts/AuthProvider';
 import { ShopProvider } from '../../contexts/ShopProvider';
-import { system } from '../../theme';
+import { customTheme } from '../../theme';
 
 const meta: Meta<typeof LoginPage> = {
   title: 'Pages/ShopLoginPage',
@@ -15,7 +15,7 @@ const meta: Meta<typeof LoginPage> = {
   },
   decorators: [
     (Story) => (
-      <ChakraProvider value={system}>
+      <ChakraProvider value={customTheme}>
         <ShopProvider
           app={
             <AuthProvider

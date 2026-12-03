@@ -2,7 +2,7 @@ import preview from '../../../.storybook/preview';
 import { fn } from 'storybook/test';
 import { ChakraProvider } from '@chakra-ui/react';
 import { ShopButton } from './ShopButton';
-import { system } from '../../theme';
+import { customTheme } from '../../theme';
 
 /** 店舗画面で使っている ShopButton */
 const meta = preview.meta({
@@ -23,7 +23,7 @@ const meta = preview.meta({
   },
   decorators: [
     (Story) => (
-      <ChakraProvider value={system}>
+      <ChakraProvider value={customTheme}>
         <Story />
       </ChakraProvider>
     ),
