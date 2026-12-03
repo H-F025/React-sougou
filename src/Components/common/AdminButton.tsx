@@ -7,13 +7,14 @@ type AdminVariant = 'create' | 'submit' | 'cancel' | 'danger';
 type Props = {
   label: ReactNode;
   onClick?: () => void;
-  /** 指定するとリンク（<a>）として表示する */
   to?: string;
   /** create=緑(新規登録・編集) / submit=グレー(登録確定) / cancel=白枠 / danger=赤枠(削除) */
   variant?: AdminVariant;
+  w?: ButtonProps['w'];
   type?: 'button' | 'submit';
   disabled?: boolean;
   fullWidth?: boolean;
+  className?: string;
 };
 
 const VARIANT_MAP = {
@@ -29,13 +30,24 @@ export const AdminButton = ({
   onClick,
   to,
   variant = 'create',
+  w,
   type = 'button',
   disabled = false,
   fullWidth = false,
+  className,
 }: Props) => {
   const common = {
     variant: VARIANT_MAP[variant] as ButtonProps['variant'],
-    w: fullWidth ? 'full' : undefined,
+    ...(fullWidth ? { w: 'full' } : {}),
+    className,
+    _hover:
+      variant === 'danger'
+        ? {
+            bg: 'red.500',
+            color: 'white',
+            borderColor: 'red.500',
+          }
+        : undefined,
   };
 
   // リンクとして表示
@@ -52,4 +64,4 @@ export const AdminButton = ({
       {label}
     </Button>
   );
-};
+}

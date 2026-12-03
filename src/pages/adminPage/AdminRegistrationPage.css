@@ -1,0 +1,61 @@
+/* ===== 提携店舗の登録フォーム ===== */
+.center {
+  text-align: center;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+.field__error {
+  margin-top: 4px;
+  color: #b42323;
+  font-size: 12px;
+}
+.card--narrow {
+  width: min(560px, 100%);
+  margin: 0 auto;
+}
+.card__title--center {
+  text-align: center;
+  font-size: 16px;
+}
+.issued {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+.issued dt {
+  color: #6b7380;
+  font-size: 13px;
+}
+.issued dd {
+  margin: 0;
+  font-weight: 700;
+}
+.issued__code {
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: #127c63;
+}
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.form-actions > :last-child {
+  flex: 1;
+}
+.field__wrap input.field__input--error {
+  border-color: #e05454;
+}
+.field--sm .field__wrap input {
+  height: 36px;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
