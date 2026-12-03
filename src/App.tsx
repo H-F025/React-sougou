@@ -7,6 +7,7 @@ import { RegistrationPage } from './pages/shop/RegistrationPage';
 import { AdminRegistrationPage } from './pages/adminPage/AdminRegistrationPage';
 import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
+import { HomePage } from './pages/shop/HomePage';
 import { LoginPage } from './pages/shop/LoginPage';
 import type { Role } from './types';
 import { customTheme } from './theme';
@@ -30,6 +31,7 @@ export const App = () => (
         {/* 店舗（タブレット） */}
         <Route path="/shop/login" element={<LoginPage />} />
         <Route path="/shop/register" element={<RegistrationPage />} />
+        <Route path="/shop" element={<RequireRole role="shop" page={<HomePage />} />} />
 
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AdminButton } from '../../Components/common/AdminButton';
 import { Status } from '../../Components/admin/Status';
 import { VacancyCell } from '../../Components/admin/VacancyCell';
+import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
