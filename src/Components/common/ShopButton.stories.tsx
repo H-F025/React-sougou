@@ -47,7 +47,6 @@ export const Login = meta.story({
   ],
 });
 
-/** ログイン画面の「ログイン中…」ボタン（送信中・無効） */
 export const LoginSubmitting = meta.story({
   args: {
     label: 'ログイン中…',
@@ -64,3 +63,22 @@ export const LoginSubmitting = meta.story({
     ),
   ],
 });
+
+
+/** アカウント登録画面の「アカウント登録」ボタン（通常） */
+export const Registration = meta.story({
+  args: {
+    label: 'アカウント登録',
+    variant: 'primary',
+    type: 'submit',
+    fullWidth: true,
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 300 }}>
+        <Story />
+      </div>
+    ),
+  ],
+});
+

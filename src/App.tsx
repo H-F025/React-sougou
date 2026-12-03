@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import './index.css';
 import { useAuth } from './hooks/useAuth';
 import { ListPage } from './pages/adminPage/AdminListPage';
+import { RegistrationPage } from './pages/shop/RegistrationPage';
 import { AdminRegistrationPage } from './pages/adminPage/AdminRegistrationPage';
 import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
@@ -28,6 +29,7 @@ export const App = () => (
       <Routes>
         {/* 店舗（タブレット） */}
         <Route path="/shop/login" element={<LoginPage />} />
+        <Route path="/shop/register" element={<RegistrationPage />} />
 
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
