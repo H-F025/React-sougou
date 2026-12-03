@@ -7,7 +7,7 @@ type Props = {
   /** 各ページのメイン画面 */
   content: ReactNode;
   /** ヘッダーの見出し（「リスト」「< 一覧へ戻る 店舗詳細」など） */
-  title: ReactNode;
+  title: string;
   adminName: string;
   backTo?: string;
   onLogout: () => void;
@@ -17,7 +17,7 @@ type Props = {
 const navClass = ({ isActive }: { isActive: boolean }) => `admin-nav ${isActive ? 'is-active' : ''}`;
 
 /** 管理者画面の共通レイアウト：サイドバー + ヘッダー */
-export const AdminLayout = ({ content, title, adminName, backTo, onLogout }: Props) => (
+export const AdminLayout = ({ content, title, backTo, adminName, onLogout }: Props) => (
   <div className="admin-layout">
     {/* サイドバー */}
     <aside className="admin-sidebar">
@@ -49,6 +49,10 @@ export const AdminLayout = ({ content, title, adminName, backTo, onLogout }: Pro
           ) : (
             <h1>{title}</h1>
           )}
+        </div>
+        <div className="admin-header__user">
+          管理者 {adminName}
+          <span className="admin-header__avatar">管</span>
         </div>
       </header>
 
