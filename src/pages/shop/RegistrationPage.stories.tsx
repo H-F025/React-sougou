@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
-import { ShopButton } from '../../Components/common/ShopButton';
-import { TextField } from '../../Components/common/TextField';
-import { useAuth } from '../../hooks/useAuth';
-import type { ShopSignUpInput } from '../../types';
-import './RegistrationPage.css';
+import { MemoryRouter } from 'react-router';
+import { ChakraProvider } from '@chakra-ui/react';
+import { RegistrationPage } from './RegistrationPage';
+import { AuthProvider } from '../../contexts/AuthProvider';
+import { ShopProvider } from '../../contexts/ShopProvider';
+import { system } from '../../theme';
+
 
 const meta: Meta<typeof RegistrationPage> = {
   title: 'Pages/ShopRegistrationPage',
@@ -21,7 +21,7 @@ const meta: Meta<typeof RegistrationPage> = {
           app={
             <AuthProvider
               app={
-                <MemoryRouter initialEntries={['/shop/login']}>
+                <MemoryRouter initialEntries={['/shop/registration']}>
                   <Story />
                 </MemoryRouter>
               }

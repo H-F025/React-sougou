@@ -34,6 +34,8 @@ export const RegistrationPage = () => {
 
   const [form, setForm] = useState<Form>(initialForm);
   const [errors, setErrors] = useState<Errors>({});
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termsRead, setTermsRead] = useState(false); // 規約を読むまでチェックできない
   const [agreed, setAgreed] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -139,14 +141,19 @@ export const RegistrationPage = () => {
           </div>
         </div>
 
-        <label className="checkbox-label">
+        <label className={`agree ${termsRead ? '' : 'is-locked'}`}>
           <input
             type="checkbox"
             checked={agreed}
+            disabled={!termsRead}
             onChange={(e) => setAgreed(e.target.checked)}
           />
-          利用規約およびプライバシーポリシーに同意する
+          <button type="button" className="link-btn" onClick={() => setTermsOpen(true)}>
+            利用規約およびプライバシーポリシー
+          </button>
+          に同意する
         </label>
+        {!termsRead && <p className="hint">※ 規約を開いて内容をご確認いただくとチェックできます</p>}
         {errors.agree && <p className="field__error">{errors.agree}</p>}
         {submitError && <p className="form-error">{submitError}</p>}
 
@@ -162,6 +169,38 @@ export const RegistrationPage = () => {
           すでに店舗アカウントをお持ちの方は <Link to="/shop/login">ログイン</Link>
         </p>
       </form>
+
+      {/* 利用規約のモーダル ※ 後のPRで Modal に切り出す */}
+      {termsOpen && (
+        <div className="modal" onClick={() => setTermsOpen(false)}>
+          <div className="modal__panel" onClick={(e) => e.stopPropagation()}>
+            <div className="modal__header">
+              <h2>利用規約およびプライバシーポリシー</h2>
+              <button type="button" className="modal__close" onClick={() => setTermsOpen(false)}>
+                ×
+              </button>
+            </div>
+            <div className="modal__body">
+              <h3>第1条（目的）</h3>
+              <p>本規約は、本サービスを利用する提携店舗と運営者との間の権利義務関係を定めるものです。</p>
+              <h3>第2条（空席情報の登録）</h3>
+              <p>提携店舗は、可能な限り正確な空席情報を登録・更新するものとします。</p>
+              <h3>第3条（個人情報の取り扱い）</h3>
+              <p>運営者は、登録された担当者の氏名・メールアドレスを本サービスの運営目的にのみ利用します。</p>
+              <p className="hint">※ 課題用のダミー文面です。</p>
+            </div>
+            <div className="modal__footer">
+              <ShopButton
+                label="内容を確認しました"
+                onClick={() => {
+                  setTermsRead(true);
+                  setTermsOpen(false);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

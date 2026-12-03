@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { TermsAgreement } from '../../pages/shop/TermsAgreement';
-import '../pages/shopPage/RegistrationPage.css';
+import { TermsAgreement } from './TermsAgreement';
+import './RegistrationPage.css';
 
 const meta: Meta<typeof TermsAgreement> = {
   title: 'Common/TermsAgreement',
