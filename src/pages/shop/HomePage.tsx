@@ -1,16 +1,12 @@
 import { Link, useNavigate } from 'react-router';
 import { ShopLayout } from '../../Components/layout/ShopLayout';
+import { SeatCard } from '../../Components/shop/SeatCard';
 import { useAuth } from '../../hooks/useAuth';
 import { useShop } from '../../hooks/useShop';
-import {
-  countInUseSeats,
-  countTotalSeats,
-  countVacantSeats,
-  formatUpdatedAgo,
-  vacantOf,
-} from '../../utils/seat';
+import { countInUseSeats, countTotalSeats, countVacantSeats, formatUpdatedAgo } from '../../utils/seat';
 import './HomePage.css';
 
+/** 店舗ログイン後の画面：空席 ⇄ 利用中 をタップで切り替え */
 export const HomePage = () => {
   const { logoutShop } = useAuth();
   const navigate = useNavigate();
@@ -54,34 +50,14 @@ export const HomePage = () => {
               </p>
             ) : (
               <div className="seat-list">
-                {seats.map((seat) => {
-                  const vacant = vacantOf(seat);
-                  return (
-                    <div key={seat.id} className="seat-card">
-                      <p className="seat-card__name">{seat.name}</p>
-                      {/* 空席をタップ → 利用中にする */}
-                      <button
-                        type="button"
-                        className="seat-card__btn seat-card__btn--vacant"
-                        onClick={() => changeSeatUsage(seat.id, 1)}
-                        disabled={vacant === 0}
-                      >
-                        <span className="seat-card__label">空席</span>
-                        <span className="seat-card__count">{vacant}席</span>
-                      </button>
-                      {/* 利用中をタップ → 空席に戻す */}
-                      <button
-                        type="button"
-                        className="seat-card__btn seat-card__btn--inuse"
-                        onClick={() => changeSeatUsage(seat.id, -1)}
-                        disabled={seat.inUse === 0}
-                      >
-                        <span className="seat-card__label">利用中</span>
-                        <span className="seat-card__count">{seat.inUse}席</span>
-                      </button>
-                    </div>
-                  );
-                })}
+                {seats.map((seat) => (
+                  <SeatCard
+                    key={seat.id}
+                    seat={seat}
+                    onUse={(id) => changeSeatUsage(id, 1)}
+                    onRelease={(id) => changeSeatUsage(id, -1)}
+                  />
+                ))}
               </div>
             )}
 
