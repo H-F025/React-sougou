@@ -26,11 +26,6 @@ export const AdminLoginPage = () => {
           title="管理者ログイン"
           subtitle="システム管理者専用のログイン画面です"
                     onLogin={handleAdminLogin}
-          footer={
-            <Link to="/shop/login" className="muted-link">
-              店舗スタッフの方は店舗用ログイン画面をご利用ください
-            </Link>
-          }
         />
       </div>
     </div>

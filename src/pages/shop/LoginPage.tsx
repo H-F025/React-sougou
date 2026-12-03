@@ -31,9 +31,6 @@ export const LoginPage = () => {
         />
         <p className="demo-note">
           デモ: yakitori@example.com / password123（審査中: minato@example.com）
-          <br />
-          {/* データは state で持っているので、画面の移動はリンクで行う（URL直接入力はリロードになる） */}
-          <Link to="/admin/login">管理者ログインへ</Link>
         </p>
       </div>
     </div>
