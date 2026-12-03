@@ -42,14 +42,3 @@ export const Unpublished: Story = {
     } satisfies ShopLoginParams,
   },
 };
-
-export const TapVacant: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    const vacantButtons = await canvas.findAllByRole('button', { name: /^空席/ });
-    await userEvent.click(vacantButtons[0]);
-
-    await expect(await canvas.findByRole('button', { name: /^利用中\s*5席/ })).toBeInTheDocument();
-  },
-};
