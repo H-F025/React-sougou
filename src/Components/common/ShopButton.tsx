@@ -12,6 +12,7 @@ type Props = {
   /** 送信中などクリックさせたくない時（多重送信防止） */
   disabled?: boolean;
   fullWidth?: boolean;
+  minW?: string;
 };
 
 /** 店舗画面用のボタン（保存・追加・削除・ログインなど） */
@@ -22,6 +23,7 @@ export const ShopButton = ({
   type = 'button',
   disabled = false,
   fullWidth = false,
+  minW,
 }: Props) => {
   return (
     <Button
@@ -30,6 +32,7 @@ export const ShopButton = ({
       onClick={onClick}
       disabled={disabled}
       w={fullWidth ? 'full' : undefined}
+      minW={minW}
     >
       {label}
     </Button>
