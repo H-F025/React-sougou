@@ -7,6 +7,7 @@ import { RegistrationPage } from './pages/shop/RegistrationPage';
 import { AdminRegistrationPage } from './pages/adminPage/AdminRegistrationPage';
 import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
+import { BasicPage } from './pages/shop/BasicPage';
 import { HomePage } from './pages/shop/HomePage';
 import { LoginPage } from './pages/shop/LoginPage';
 import type { Role } from './types';
@@ -32,6 +33,7 @@ export const App = () => (
         <Route path="/shop/login" element={<LoginPage />} />
         <Route path="/shop/register" element={<RegistrationPage />} />
         <Route path="/shop" element={<RequireRole role="shop" page={<HomePage />} />} />
+        <Route path="/shop/basic" element={<RequireRole role="shop" page={<BasicPage />} />} />
 
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />

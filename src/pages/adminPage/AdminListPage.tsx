@@ -6,7 +6,7 @@ import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShopContext';
+import { useShopContext } from '../../hooks/useShopContext';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import './AdminListPage.css';
 
@@ -19,7 +19,7 @@ const COLUMNS = ['店舗ID', '店舗名', 'ジャンル', '所在地', '登録�
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
   const { adminSession, logoutAdmin } = useAuth();
-  const { shops } = useShops();
+  const { shops } = useShopContext();
   const navigate = useNavigate();
 
   const [keyword, setKeyword] = useState('');

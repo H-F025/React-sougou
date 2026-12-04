@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { TEMP_PASSWORD_LENGTH } from '../constants';
 import { DUMMY_ADMINS, DUMMY_SHOP_ACCOUNTS } from '../data/dummyAccounts';
-import { useShops } from '../hooks/useShopContext';
+import { useShopContext } from '../hooks/useShopContext';
 import type { AdminSession, ShopAccount, ShopSession, ShopSignUpInput } from '../types';
 import { AuthContext } from './authContext';
 
@@ -16,7 +16,7 @@ const generateTempPassword = (): string => {
 };
 
 export const AuthProvider = ({ app }: Props) => {
-  const { getShop, createShop } = useShops();
+  const { getShop, createShop } = useShopContext();
 
   const [shopAccounts, setShopAccounts] = useState<ShopAccount[]>(DUMMY_SHOP_ACCOUNTS);
   const [shopSession, setShopSession] = useState<ShopSession | null>(null);

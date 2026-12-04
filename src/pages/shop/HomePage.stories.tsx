@@ -1,29 +1,8 @@
-import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { MemoryRouter } from 'react-router';
-import { ChakraProvider } from '@chakra-ui/react';
 import { HomePage } from './HomePage';
-import { AuthProvider } from '../../contexts/AuthProvider';
-import { ShopProvider } from '../../contexts/ShopProvider';
-import { useAuth } from '../../hooks/useAuth';
-import { customTheme } from '../../theme';
+import { withShopLogin, type ShopLoginParams } from '../../stories/shopDecorator';
 
-// 共通CSS（レイアウト崩れ防止）
 import '../../index.css';
-
-/** 実際の AuthProvider を使って初期データ内の店舗アカウントで自動ログインさせるラッパー */
-const AutoShopLogin = ({ children }: { children: React.ReactNode }) => {
-  const { shopSession, loginShop } = useAuth();
-
-  useEffect(() => {
-    if (!shopSession) {
-      // ※ ShopProvider（初期データ）に存在する店舗のメールアドレス・パスワードに合わせてください
-      loginShop('yakitori@example.com', 'password123').catch(() => {});
-    }
-  }, [shopSession, loginShop]);
-
-  return <>{children}</>;
-};
 
 const meta: Meta<typeof HomePage> = {
   title: 'Pages/ShopHomePage',
@@ -31,29 +10,34 @@ const meta: Meta<typeof HomePage> = {
   parameters: {
     layout: 'fullscreen',
   },
-  decorators: [
-    (Story) => (
-      <ChakraProvider value={customTheme}>
-        <ShopProvider
-          app={
-            <AuthProvider
-              app={
-                <MemoryRouter initialEntries={['/shop']}>
-                  <AutoShopLogin>
-                    <Story />
-                  </AutoShopLogin>
-                </MemoryRouter>
-              }
-            />
-          }
-        />
-      </ChakraProvider>
-    ),
-  ],
+  decorators: [withShopLogin('/shop')],
 };
 
 export default meta;
 type Story = StoryObj<typeof HomePage>;
 
-// 1. ログイン済みの通常画面（初期データに該当アカウントがある場合）
 export const Default: Story = {};
+
+export const Full: Story = {
+  parameters: {
+    shopLogin: { email: 'nocturne@example.com' } satisfies ShopLoginParams,
+  },
+};
+
+export const NoSeats: Story = {
+  parameters: {
+    shopLogin: {
+      email: 'yakitori@example.com',
+      patch: { seatTypes: [], seatsUpdatedAt: null },
+    } satisfies ShopLoginParams,
+  },
+};
+
+export const Unpublished: Story = {
+  parameters: {
+    shopLogin: {
+      email: 'yakitori@example.com',
+      patch: { isPublished: false },
+    } satisfies ShopLoginParams,
+  },
+};

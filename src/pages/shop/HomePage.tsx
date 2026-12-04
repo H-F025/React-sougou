@@ -1,21 +1,16 @@
-import { NavLink, useNavigate } from 'react-router';
-import { APP_NAME } from '../../constants';
+import { Link, useNavigate } from 'react-router';
+import { ShopLayout } from '../../Components/layout/ShopLayout';
+import { SeatCard } from '../../Components/shop/SeatCard';
 import { useAuth } from '../../hooks/useAuth';
 import { useShop } from '../../hooks/useShop';
+import { countInUseSeats, countTotalSeats, countVacantSeats, formatUpdatedAgo } from '../../utils/seat';
 import './HomePage.css';
 
-const TABS = [
-  { to: '/shop', label: '空席管理', end: true },
-  { to: '/shop/basic', label: '基本情報', end: false },
-  { to: '/shop/map', label: '営業情報・マップ', end: false },
-  { to: '/shop/seats', label: '座席情報', end: false },
-];
-
-// 店舗ログイン後の画面
+/** 店舗ログイン後の画面：空席 ⇄ 利用中 をタップで切り替え */
 export const HomePage = () => {
   const { logoutShop } = useAuth();
   const navigate = useNavigate();
-  const { shop } = useShop();
+  const { shop, changeSeatUsage } = useShop();
 
   const handleLogout = () => {
     logoutShop();
@@ -24,35 +19,76 @@ export const HomePage = () => {
 
   if (!shop) return <p className="page-loading">店舗が見つかりません</p>;
 
+  const seats = shop.seatTypes;
+
   return (
-    <div className="shop-layout">
-      {/* ヘッダー */}
-      <header className="shop-header">
-        <p className="shop-header__title">
-          {APP_NAME}
-          <span className="shop-header__shop"> ／ {shop.name}</span>
-        </p>
-        <button type="button" className="logout-btn" onClick={handleLogout}>
-          ログアウト
-        </button>
-      </header>
+    <ShopLayout
+      shopName={shop.name}
+      onLogout={handleLogout}
+      content={
+        <>
+          <div className="status-row">
+            <div className="status">
+              <span className="status__label">総座席数</span>
+              <span className="status__value">{countTotalSeats(seats)}</span>
+            </div>
+            <div className="status status--vacant">
+              <span className="status__label">空席数</span>
+              <span className="status__value">{countVacantSeats(seats)}</span>
+            </div>
+            <div className="status status--inuse">
+              <span className="status__label">利用中</span>
+              <span className="status__value">{countInUseSeats(seats)}</span>
+            </div>
+            <p className="status-row__updated">最終更新：{formatUpdatedAgo(shop.seatsUpdatedAt)}</p>
+          </div>
 
-      {/* タブ */}
-      <nav className="shop-tabs">
-        {TABS.map((tab) => (
-          <NavLink
-            key={tab.to}
-            to={tab.to}
-            end={tab.end}
-            className={({ isActive }) => `shop-tabs__item ${isActive ? 'is-active' : ''}`}
-          >
-            {tab.label}
-          </NavLink>
-        ))}
-      </nav>
+          <section className="panel">
+            {seats.length === 0 ? (
+              <p className="empty">
+                座席が登録されていません。<Link to="/shop/seats">座席情報</Link>から登録してください。
+              </p>
+            ) : (
+              <div className="seat-list">
+                {seats.map((seat) => (
+                  <SeatCard
+                    key={seat.id}
+                    seat={seat}
+                    onUse={(id) => changeSeatUsage(id, 1)}
+                    onRelease={(id) => changeSeatUsage(id, -1)}
+                  />
+                ))}
+              </div>
+            )}
 
-      {/* メイン（中身は次以降で追加） */}
-      <main className="shop-main"></main>
-    </div>
+            <div className="panel__foot">
+              <p className="hint">
+                座席をタップして「空席」⇄「利用中」を即時切り替え（確認不要・再タップで取消可）
+              </p>
+              <div className="legend">
+                <span>
+                  <i className="dot dot--vacant" />
+                  空席
+                </span>
+                <span>
+                  <i className="dot dot--full" />
+                  利用中
+                </span>
+                <span>
+                  <i className="dot dot--closed" />
+                  利用停止
+                </span>
+              </div>
+            </div>
+            {!shop.isPublished && (
+              <p className="notice">
+                現在、一般顧客向けマップには<strong>非掲載</strong>です。
+                <Link to="/shop/basic">基本情報</Link>から掲載設定できます。
+              </p>
+            )}
+          </section>
+        </>
+      }
+    />
   );
 };

@@ -4,7 +4,7 @@ import { AdminButton } from '../../Components/common/AdminButton';
 import { TextField } from '../../Components/common/TextField';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShopContext';
+import { useShopContext } from '../../hooks/useShopContext';
 import type { AdminShopInput, Shop } from '../../types';
 import './AdminRegistrationPage.css';
 
@@ -33,7 +33,7 @@ export const AdminRegistrationPage = () => {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const { adminSession, logoutAdmin, issueShopAccount } = useAuth();
-  const { getShop, createShop, updateShop } = useShops();
+  const { getShop, createShop, updateShop } = useShopContext();
   const navigate = useNavigate();
 
   const editingShop = id ? getShop(id) : undefined;
