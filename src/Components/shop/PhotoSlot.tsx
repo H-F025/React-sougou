@@ -1,14 +1,16 @@
 import type { ChangeEvent } from 'react';
-import { Box, Button, Flex, Image, Input } from '@chakra-ui/react';
+import { Box, Button, Group, Image, Input } from '@chakra-ui/react';
 import noImage from '../../Components/images/NoImage.png';
 
 type Props = {
+  /** 写真（DataURL）。なければデフォルト画像 */
   src?: string;
   disabled: boolean;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   onRemove: () => void;
 };
 
+/** 写真1枚分の枠（写真の追加・変更・削除） */
 export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
   <Box
     position="relative"
@@ -22,18 +24,22 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
     overflow="hidden"
     opacity={disabled ? 0.5 : 1}
   >
-    {src ? (
-      <Image src={src} alt="店舗写真" position="absolute" inset="0" w="100%" h="100%" objectFit="cover" />
-    ) : (
-      <Image src={noImage} alt="写真未設定" objectFit="contain" w="150px" h="150px" mb="20px" />
-    )}
+    <Image
+      src={src || noImage}
+      alt={src ? '店舗写真' : '写真未設定'}
+      position="absolute"
+      inset="0"
+      w="100%"
+      h="100%"
+      objectFit={src ? 'cover' : 'contain'}
+    />
 
-    <Flex position="absolute" bottom="8px" gap="6px">
+    <Group attached position="absolute" bottom="8px">
       <Button
         asChild
         size="xs"
-        bg="white"
-        color="black"
+        bg="bg.subtle"
+        variant="outline"
         cursor={disabled ? 'not-allowed' : 'pointer'}
         aria-disabled={disabled}
         pointerEvents={disabled ? 'none' : 'auto'}
@@ -45,10 +51,10 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
       </Button>
 
       {src && (
-        <Button type="button" size="xs" colorPalette="red" disabled={disabled} onClick={onRemove}>
+        <Button type="button" size="xs" bg="bg.subtle" variant="outline" color="red.600" disabled={disabled} onClick={onRemove}>
           削除
         </Button>
       )}
-    </Flex>
+    </Group>
   </Box>
 );
