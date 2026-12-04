@@ -4,7 +4,7 @@ import { AdminButton } from '../../Components/common/AdminButton';
 import { TextField } from '../../Components/common/TextField';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShops';
+import { useShops } from '../../hooks/useShopContext';
 import type { AdminShopInput, Shop } from '../../types';
 import './AdminRegistrationPage.css';
 

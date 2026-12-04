@@ -6,7 +6,7 @@ import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { PAGE_SIZE } from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShops';
+import { useShops } from '../../hooks/useShopContext';
 import { extractArea, isShopInfoCompleted } from '../../utils/format';
 import './AdminListPage.css';
 
