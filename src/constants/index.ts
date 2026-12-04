@@ -1,4 +1,4 @@
-import type { BusinessHour, Genre, WeekdayKey } from '../types';
+import type { BusinessHour, Genre, LatLng, WeekdayKey } from '../types';
 
 export const APP_NAME = '飲食店リアルタイム空席確認アプリ';
 
@@ -42,3 +42,12 @@ export const TEMP_PASSWORD_LENGTH = 10;
 /** 画像の縮小設定（長辺の最大px / JPEG画質） */
 export const IMAGE_MAX_SIZE = 800;
 export const IMAGE_QUALITY = 0.7;
+
+/** 地図の初期位置（恵比寿駅） */
+export const DEFAULT_LOCATION: LatLng = { lat: 35.6467, lng: 139.7101 };
+export const DEFAULT_ZOOM = 17;
+
+/** 地図タイル（OpenStreetMap） */
+export const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+export const TILE_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';

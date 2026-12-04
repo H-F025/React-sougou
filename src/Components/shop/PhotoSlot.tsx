@@ -33,7 +33,6 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
       h="100%"
       objectFit={src ? 'cover' : 'contain'}
     />
-
     <Group attached position="absolute" bottom="8px">
       <Button
         asChild
