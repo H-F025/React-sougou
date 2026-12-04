@@ -2,7 +2,7 @@ import preview from '../../../.storybook/preview';
 import { fn } from 'storybook/test';
 import { ChakraProvider } from '@chakra-ui/react';
 import { ShopButton } from './ShopButton';
-import { system } from '../../theme';
+import { customTheme } from '../../theme';
 
 /** 店舗画面で使っている ShopButton */
 const meta = preview.meta({
@@ -23,7 +23,7 @@ const meta = preview.meta({
   },
   decorators: [
     (Story) => (
-      <ChakraProvider value={system}>
+      <ChakraProvider value={customTheme}>
         <Story />
       </ChakraProvider>
     ),
@@ -55,6 +55,23 @@ export const LoginSubmitting = meta.story({
     type: 'submit',
     fullWidth: true,
     disabled: true,
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 300 }}>
+        <Story />
+      </div>
+    ),
+  ],
+});
+
+/** アカウント登録画面の「アカウント登録」ボタン（通常） */
+export const Registration = meta.story({
+  args: {
+    label: 'アカウント登録',
+    variant: 'primary',
+    type: 'submit',
+    fullWidth: true,
   },
   decorators: [
     (Story) => (

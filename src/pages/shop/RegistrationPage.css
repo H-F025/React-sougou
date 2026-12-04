@@ -1,0 +1,58 @@
+/* ===== 店舗アカウント新規登録・利用規約モーダル ===== */
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2563eb;
+  text-decoration: underline;
+}
+.btn--save,
+.btn--add {
+  background: #127c63;
+  color: #fff;
+}
+.btn--delete {
+  background: #e05454;
+  color: #fff;
+}
+.btn--primary {
+  background: #808080;
+  color: #111;
+}
+.btn--secondary {
+  background: #fff;
+  color: #1f2328;
+  border-color: #333;
+}
+.agree {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 16px;
+}
+.agree input {
+  width: 18px;
+  height: 18px;
+  accent-color: #127c63;
+}
+.agree.is-locked {
+  color: #6b7380;
+}
+.complete-text {
+  margin: 24px 0 8px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.auth-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.complete-text {
+  margin: 24px 0 8px;
+  line-height: 1.9;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
