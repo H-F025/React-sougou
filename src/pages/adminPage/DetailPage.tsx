@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Info } from '../../Components/admin/Info';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShops';
+import { useShops } from '../../hooks/useShopContext';
 import { formatDateTime, isShopInfoCompleted } from '../../utils/format';
 import { countTotalSeats, countVacantSeats } from '../../utils/seat';
 import './DetailPage.css';

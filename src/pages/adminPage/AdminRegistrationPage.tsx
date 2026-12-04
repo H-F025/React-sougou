@@ -4,7 +4,7 @@ import { AdminButton } from '../../Components/common/AdminButton';
 import { TextField } from '../../Components/common/TextField';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShops';
+import { useShops } from '../../hooks/useShopContext';
 import type { AdminShopInput, Shop } from '../../types';
 import './AdminRegistrationPage.css';
 
@@ -80,7 +80,7 @@ export const AdminRegistrationPage = () => {
 
   return (
     <AdminLayout
-      title={<h1>{isEdit ? `提携店舗 編集・${id}` : '提携店舗 新規登録'}</h1>}
+      title={isEdit ? `提携店舗 編集・${id}` : '提携店舗 新規登録'}
       adminName={adminSession?.name ?? ''}
       onLogout={() => {
         logoutAdmin();

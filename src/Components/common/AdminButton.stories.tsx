@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 
 import { AdminButton } from './AdminButton';
 import { ChakraProvider } from '@chakra-ui/react';
-import { system } from '../../theme';
+import { customTheme } from '../../theme';
 
 /** 店舗詳細ページで使っている AdminButton */
 const meta = preview.meta({
@@ -24,7 +24,7 @@ const meta = preview.meta({
   args: { onClick: fn() },
   decorators: [
     (Story) => (
-      <ChakraProvider value={system}>
+      <ChakraProvider value={customTheme}>
         <Story />
       </ChakraProvider>
     ),
