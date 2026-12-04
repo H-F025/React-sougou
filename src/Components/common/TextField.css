@@ -48,3 +48,8 @@
 .field__eye-icon:hover {
   color: #333;
 }
+
+.field__error {
+  color: #ff4d4f;
+  font-size: 12px;
+}
