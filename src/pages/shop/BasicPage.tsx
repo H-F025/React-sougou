@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { Flex, Box, chakra, Grid, NativeSelect, Switch, Text } from '@chakra-ui/react';
+import { Flex, Box, chakra, Grid, NativeSelect, Text } from '@chakra-ui/react';
+import { Toggle } from '../../Components/common/Toggle';
 import { PhotoSlot } from '../../Components/shop/PhotoSlot';
 import { ShopButton } from '../../Components/common/ShopButton';
 import { TextField } from '../../Components/common/TextField';
@@ -262,17 +263,11 @@ const BasicForm = ({ shop, onSave, onLogout }: FormProps) => {
               <Text fontWeight="bold" mb="12px">
                 掲載設定
               </Text>
-              {/* ON/OFF スイッチ ※ 後のPRで Toggle に切り出す */}
-              <Switch.Root
+              <Toggle
                 checked={form.isPublished}
-                onCheckedChange={(e) => update('isPublished', e.checked)}
-              >
-                <Switch.HiddenInput />
-                <Switch.Control _checked={{ bg: '#127c63' }}>
-                  <Switch.Thumb />
-                </Switch.Control>
-                <Switch.Label fontSize="13px">準備が整ったら一般顧客向けマップに掲載する</Switch.Label>
-              </Switch.Root>
+                onChange={(v) => update('isPublished', v)}
+                label="準備が整ったら一般顧客向けマップに掲載する"
+              />
               {form.isPublished && !shop.location && (
                 <Text mt="8px" fontSize="12px" color="#6b7380">
                   ※ 位置情報が未登録のため、「営業情報・マップ」で位置を登録するまで地図に表示されません
