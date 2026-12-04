@@ -1,16 +1,14 @@
 import type { ChangeEvent } from 'react';
-import { Box, Button, Flex, Image } from '@chakra-ui/react';
+import { Box, Button, Flex, Image, Input } from '@chakra-ui/react';
 import noImage from '../../Components/images/NoImage.png';
 
 type Props = {
-  /** 写真（DataURL）。なければデフォルト画像 */
   src?: string;
   disabled: boolean;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   onRemove: () => void;
 };
 
-/** 写真1枚分の枠（写真の追加・変更・削除） */
 export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
   <Box
     position="relative"
@@ -27,8 +25,9 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
     {src ? (
       <Image src={src} alt="店舗写真" position="absolute" inset="0" w="100%" h="100%" objectFit="cover" />
     ) : (
-      <Image src={noImage} alt="店舗写真" objectFit="contain" w="150px" h="150px" />
+      <Image src={noImage} alt="写真未設定" objectFit="contain" w="150px" h="150px" mb="20px" />
     )}
+
     <Flex position="absolute" bottom="8px" gap="6px">
       <Button
         asChild
@@ -41,11 +40,12 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
       >
         <label>
           {src ? '写真を変更' : '写真を追加'}
-          <input type="file" accept="image/*" hidden disabled={disabled} onChange={onChange} />
+          <Input type="file" accept="image/*" display="none" disabled={disabled} onChange={onChange} />
         </label>
       </Button>
+
       {src && (
-        <Button type="button" size="xs" colorPalette="red" onClick={onRemove}>
+        <Button type="button" size="xs" colorPalette="red" disabled={disabled} onClick={onRemove}>
           削除
         </Button>
       )}
