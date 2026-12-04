@@ -4,6 +4,7 @@ import './index.css';
 import { useAuth } from './hooks/useAuth';
 import { ListPage } from './pages/adminPage/AdminListPage';
 import { RegistrationPage } from './pages/shop/RegistrationPage';
+import { SeatPage } from './pages/shop/SeatPage';
 import { AdminRegistrationPage } from './pages/adminPage/AdminRegistrationPage';
 import { AdminLoginPage } from './pages/adminPage/AdminLoginPage';
 import { NotFoundPage } from './pages/adminPage/NotFoundPage';
@@ -36,6 +37,7 @@ export const App = () => (
         <Route path="/shop" element={<RequireRole role="shop" page={<HomePage />} />} />
         <Route path="/shop/basic" element={<RequireRole role="shop" page={<BasicPage />} />} />
         <Route path="/shop/map" element={<RequireRole role="shop" page={<MapPage />} />} />
+        <Route path="/shop/seats" element={<RequireRole role="shop" page={<SeatPage />} />} />
 
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
