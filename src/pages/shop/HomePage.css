@@ -185,3 +185,18 @@
   background: #e05454;
   cursor: pointer;
 }
+
+.page-loading {
+  padding: 40px;
+  text-align: center;
+  color: #6b7380;
+}
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: #6b7380;
+}
+.hint {
+  font-size: 12px;
+  color: #6b7380;
+}
