@@ -25,7 +25,7 @@ export const AdminLoginPage = () => {
         <LoginForm
           title="管理者ログイン"
           subtitle="システム管理者専用のログイン画面です"
-                    onLogin={handleAdminLogin}
+          onLogin={handleAdminLogin}
         />
       </div>
     </div>
