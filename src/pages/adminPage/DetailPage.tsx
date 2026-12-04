@@ -4,7 +4,7 @@ import { Info } from '../../Components/admin/Info';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { AdminLayout } from '../../Components/layout/AdminLayout';
 import { useAuth } from '../../hooks/useAuth';
-import { useShops } from '../../hooks/useShops';
+import { useShopContext } from '../../hooks/useShopContext';
 import { formatDateTime, isShopInfoCompleted } from '../../utils/format';
 import { countTotalSeats, countVacantSeats } from '../../utils/seat';
 import './DetailPage.css';
@@ -13,7 +13,7 @@ import './DetailPage.css';
 export const DetailPage = () => {
   const { id = '' } = useParams();
   const { adminSession, logoutAdmin } = useAuth();
-  const { getShop, approveShop, deleteShop } = useShops();
+  const { getShop, approveShop, deleteShop } = useShopContext();
   const navigate = useNavigate();
 
   const [error, setError] = useState('');

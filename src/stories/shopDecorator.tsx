@@ -1,11 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import type { Decorator } from '@storybook/react';
-import { MemoryRouter } from 'react-router';
 import { ChakraProvider } from '@chakra-ui/react';
+import type { Decorator } from '@storybook/react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { MemoryRouter } from 'react-router';
 import { AuthProvider } from '../contexts/AuthProvider';
 import { ShopProvider } from '../contexts/ShopProvider';
 import { useAuth } from '../hooks/useAuth';
-import { useShops } from '../hooks/useShops';
+import { useShopContext } from '../hooks/useShopContext';
 import { customTheme } from '../theme';
 import type { Shop } from '../types';
 
@@ -20,7 +20,7 @@ type AutoShopLoginProps = ShopLoginParams & { page: ReactNode };
 
 const AutoShopLogin = ({ email, patch, page }: AutoShopLoginProps) => {
   const { shopSession, loginShop } = useAuth();
-  const { updateShop } = useShops();
+  const { updateShop } = useShopContext();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

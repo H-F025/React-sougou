@@ -1,5 +1,141 @@
+/* ===== 店舗画面：空席管理（ホーム） ===== */
+.notice {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff7e6;
+  font-size: 13px;
+}
+.logout-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #c94444;
+  background: #ff7b7b;
+  color: #222;
+  font-size: 12px;
+}
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: #6b7380;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.dot--vacant {
+  background: #22a35a;
+}
+.dot--full {
+  background: #e0393e;
+}
+.dot--closed {
+  background: #94a3b8;
+}
+.shop-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f8;
+}
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  background: #9a9a9a;
+}
+.shop-header__title {
+  font-weight: 700;
+  font-size: 17px;
+}
+.shop-header__shop {
+  font-size: 13px;
+  font-weight: 500;
+}
+.shop-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 28px;
+  background: #fff;
+  border-bottom: 1px solid #e2e6ea;
+}
+.shop-tabs__item {
+  padding: 16px 28px;
+  font-size: 14px;
+  color: #6b7380;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+.shop-tabs__item.is-active {
+  color: #1f2328;
+  font-weight: 700;
+  border-bottom-color: #777;
+}
+.shop-main {
+  flex: 1;
+  padding: 24px 40px;
+}
+.panel {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 12px;
+}
+.panel__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+.status-row__updated {
+  margin-left: auto;
+  font-size: 12px;
+  color: #6b7380;
+}
+.status--vacant {
+  background: #dcfce7;
+  color: #157a3f;
+}
+.status--inuse {
+  background: #fee2e2;
+  color: #b42323;
+}
+.seat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 店舗ホームの集計カードは横並び・小さめ */
+.shop-main .status-row {
+  display: flex;
+  align-items: flex-end;
+}
+.shop-main .status {
+  min-width: 110px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.shop-main .status__value {
+  font-size: 22px;
+}
 @media (max-width: 900px) {
+  .seat-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
   .shop-main {
     padding: 16px;
   }
+}
+
+.logout-btn:hover {
+  background: #e05454;
+  cursor: pointer;
 }

@@ -1,6 +1,6 @@
 import type { Shop } from '../types';
 import { useAuth } from './useAuth';
-import { useShops } from './useShops';
+import { useShopContext } from './useShopContext';
 
 /**
  * ログイン中の店舗データの取得・保存
@@ -9,7 +9,7 @@ import { useShops } from './useShops';
  */
 export const useShop = () => {
   const { shopSession } = useAuth();
-  const { getShop, updateShop } = useShops();
+  const { getShop, updateShop } = useShopContext();
   const shopId = shopSession?.shopId ?? '';
 
   // Context の最新データから取り出す（見つからなければ null）
