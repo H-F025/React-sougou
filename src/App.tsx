@@ -10,6 +10,7 @@ import { NotFoundPage } from './pages/adminPage/NotFoundPage';
 import { BasicPage } from './pages/shop/BasicPage';
 import { HomePage } from './pages/shop/HomePage';
 import { LoginPage } from './pages/shop/LoginPage';
+import { MapPage } from './pages/shop/MapPage';
 import type { Role } from './types';
 import { customTheme } from './theme';
 import { ChakraProvider } from '@chakra-ui/react';
@@ -34,6 +35,7 @@ export const App = () => (
         <Route path="/shop/register" element={<RegistrationPage />} />
         <Route path="/shop" element={<RequireRole role="shop" page={<HomePage />} />} />
         <Route path="/shop/basic" element={<RequireRole role="shop" page={<BasicPage />} />} />
+        <Route path="/shop/map" element={<RequireRole role="shop" page={<MapPage />} />} />
 
         {/* 管理者 */}
         <Route path="/admin/login" element={<AdminLoginPage />} />

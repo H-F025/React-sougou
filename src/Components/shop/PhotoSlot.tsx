@@ -1,19 +1,6 @@
 import type { ChangeEvent } from 'react';
-import { Box, chakra, Flex, Image } from '@chakra-ui/react';
+import { Box, Button, Group, Image, Input } from '@chakra-ui/react';
 import noImage from '../../Components/images/NoImage.png';
-
-/** 写真枠の「写真を追加」「削除」ボタンの見た目 */
-const pillStyle = {
-  display: 'inline-block',
-  px: '14px',
-  py: '4px',
-  borderRadius: 'full',
-  borderWidth: '1px',
-  borderColor: '#e2e6ea',
-  bg: 'white',
-  fontSize: '11px',
-  cursor: 'pointer',
-} as const;
 
 type Props = {
   /** 写真（DataURL）。なければデフォルト画像 */
@@ -37,21 +24,36 @@ export const PhotoSlot = ({ src, disabled, onChange, onRemove }: Props) => (
     overflow="hidden"
     opacity={disabled ? 0.5 : 1}
   >
-    {src ? (
-      <Image src={src} alt="店舗写真" position="absolute" inset="0" w="100%" h="100%" objectFit="cover" />
-    ) : (
-      <Image src={noImage} alt="店舗写真" objectFit="contain" w="150px" h="150px" />
-    )}
-    <Flex position="absolute" bottom="8px" gap="6px">
-      <chakra.label {...pillStyle} cursor={disabled ? 'not-allowed' : 'pointer'}>
-        {src ? '写真を変更' : '写真を追加'}
-        <input type="file" accept="image/*" hidden disabled={disabled} onChange={onChange} />
-      </chakra.label>
+    <Image
+      src={src || noImage}
+      alt={src ? '店舗写真' : '写真未設定'}
+      position="absolute"
+      inset="0"
+      w="100%"
+      h="100%"
+      objectFit={src ? 'cover' : 'contain'}
+    />
+    <Group attached position="absolute" bottom="8px">
+      <Button
+        asChild
+        size="xs"
+        bg="bg.subtle"
+        variant="outline"
+        cursor={disabled ? 'not-allowed' : 'pointer'}
+        aria-disabled={disabled}
+        pointerEvents={disabled ? 'none' : 'auto'}
+      >
+        <label>
+          {src ? '写真を変更' : '写真を追加'}
+          <Input type="file" accept="image/*" display="none" disabled={disabled} onChange={onChange} />
+        </label>
+      </Button>
+
       {src && (
-        <chakra.button type="button" {...pillStyle} color="#b42323" onClick={onRemove}>
+        <Button type="button" size="xs" bg="bg.subtle" variant="outline" color="red.600" disabled={disabled} onClick={onRemove}>
           削除
-        </chakra.button>
+        </Button>
       )}
-    </Flex>
+    </Group>
   </Box>
 );
