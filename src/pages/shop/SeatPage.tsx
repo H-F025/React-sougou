@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button, Box, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, Flex, Input, Text } from '@chakra-ui/react';
+import { Counter } from '../../Components/shop/Counter';
 import { ShopButton } from '../../Components/common/ShopButton';
 import { ShopLayout } from '../../Components/layout/ShopLayout';
 import { useAuth } from '../../hooks/useAuth';
@@ -213,44 +214,3 @@ const SeatForm = ({ shop, onSave, onLogout }: FormProps) => {
     />
   );
 };
-
-/** −/＋ ボタンの見た目 */
-const counterButtonStyle = {
-  w: '36px',
-  h: '36px',
-  color: "#333",
-  borderWidth: '1px',
-  borderColor: '#333',
-  bg: 'white',
-  fontSize: '20px',
-  fontWeight: 'bold',
-  cursor: 'pointer',
-} as const;
-
-/** 数値入力 + −/＋ ボタン ※ 後のPRで別ファイルに切り出す */
-const Counter = ({ value, onChange }: { value: number; onChange: (n: number) => void }) => (
-  <Flex align="center">
-    <Input
-      type="number"
-      min={0}
-      value={value}
-      onChange={(e) => onChange(clampCount(Number(e.target.value)))}
-      w="90px"
-      px="10px"
-      py="6px"
-      mr="18px"
-      borderWidth="1px"
-      borderColor="#333"
-      bg="white"
-      fontSize="18px"
-      fontWeight="bold"
-      textAlign="right"
-    />
-    <Button type="button" {...counterButtonStyle} onClick={() => onChange(clampCount(value - 1))}>
-      −
-    </Button>
-    <Button type="button" {...counterButtonStyle} onClick={() => onChange(clampCount(value + 1))}>
-      ＋
-    </Button>
-  </Flex>
-);
