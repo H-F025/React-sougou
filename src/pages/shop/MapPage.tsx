@@ -82,11 +82,10 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
 
   const movePin = (latLng: LatLng) => {
     setLocation(latLng);
-    setSavedAt(null);
   };
 
   const handleSave = () => {
-    if (hours.some((h) => !h.isHoliday && !h.hours.trim())) {
+    if (hours.some((h) => !h.hours.trim())) {
       setSaveError('営業日の営業時間を入力してください');
       return;
     }

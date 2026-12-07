@@ -19,7 +19,7 @@ export const parseGoogleMapUrl = (url: string): LatLng | null => {
     if (match) {
       const lat = Number(match[1]);
       const lng = Number(match[2]);
-      if (isValidLatLng(lat, lng)) return { lat, lng };
+      if (isValidLatLng(lat, lng)) return { lat:lng, lng:lat };
     }
   }
   return null;
