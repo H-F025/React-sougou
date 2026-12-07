@@ -9,7 +9,6 @@ import { DEFAULT_LOCATION, DEFAULT_ZOOM, TILE_ATTRIBUTION, TILE_URL, WEEKDAYS } 
 import { useAuth } from '../../hooks/useAuth';
 import { useShop } from '../../hooks/useShop';
 import type { BusinessHour, LatLng, Shop } from '../../types';
-import { formatDateTime } from '../../utils/format';
 import { buildGoogleMapUrl, isShortGoogleMapUrl, parseGoogleMapUrl } from '../../utils/googleMap';
 import { createEditPin } from '../../utils/mapPin';
 import 'leaflet/dist/leaflet.css';
@@ -82,6 +81,7 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
 
   const movePin = (latLng: LatLng) => {
     setLocation(latLng);
+    setSavedAt(null);
   };
 
   const handleSave = () => {
