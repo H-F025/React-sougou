@@ -51,3 +51,10 @@ export const DEFAULT_ZOOM = 17;
 export const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 export const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+/** 緯度の最大値（北極・南極） */
+export const MAX_LATITUDE = 90;
+/** 経度の最大値（日付変更線） */
+export const MAX_LONGITUDE = 180;
+/** 座標を丸める小数点以下の桁数（6桁 ≒ 約10cm） */
+export const COORD_DECIMAL_PLACES = 6;

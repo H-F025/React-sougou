@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import { useNavigate } from 'react-router';
-import { Button, Box, Input, Flex, Grid, Stack, Text } from '@chakra-ui/react';
+import { Box, Button, Grid, Flex, Input, Stack, Text } from '@chakra-ui/react';
 import { ShopButton } from '../../Components/common/ShopButton';
 import { TextField } from '../../Components/common/TextField';
 import { ShopLayout } from '../../Components/layout/ShopLayout';
-import { DEFAULT_LOCATION, DEFAULT_ZOOM, TILE_ATTRIBUTION, TILE_URL, WEEKDAYS } from '../../constants';
+import {
+  COORD_DECIMAL_PLACES,
+  DEFAULT_LOCATION,
+  DEFAULT_ZOOM,
+  TILE_ATTRIBUTION,
+  TILE_URL,
+  WEEKDAYS,
+} from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
 import { useShop } from '../../hooks/useShop';
 import type { BusinessHour, LatLng, Shop } from '../../types';
@@ -14,6 +21,12 @@ import { createEditPin } from '../../utils/mapPin';
 import 'leaflet/dist/leaflet.css';
 
 const editPin = createEditPin();
+
+/** 座標を小数点以下 COORD_DECIMAL_PLACES 桁に丸める */
+const roundLatLng = (lat: number, lng: number): LatLng => ({
+  lat: Number(lat.toFixed(COORD_DECIMAL_PLACES)),
+  lng: Number(lng.toFixed(COORD_DECIMAL_PLACES)),
+});
 
 /** 店舗営業日・営業時間、マップでの所在地登録画面 */
 export const MapPage = () => {
@@ -53,12 +66,12 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
   const [location, setLocation] = useState<LatLng | null>(shop.location);
   const [urlError, setUrlError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState('');
 
   const updateHour = (day: BusinessHour['day'], patch: Partial<BusinessHour>) => {
     setHours((list) => list.map((h) => (h.day === day ? { ...h, ...patch } : h)));
-    setSavedAt(null);
+    setSaved(false);
   };
 
   /** GoogleマップURL → 緯度経度 → ピンを置く */
@@ -67,7 +80,7 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
     if (result) {
       setLocation(result);
       setUrlError('');
-      setSavedAt(null);
+      setSaved(false);
     } else if (isShortGoogleMapUrl(mapUrl)) {
       setUrlError(
         '短縮URL（maps.app.goo.gl）は読み取れません。ブラウザで開いた後のアドレスバーのURLを貼り付けてください',
@@ -81,7 +94,7 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
 
   const movePin = (latLng: LatLng) => {
     setLocation(latLng);
-    setSavedAt(null);
+    setSaved(false);
   };
 
   const handleSave = () => {
@@ -95,10 +108,10 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
       onSave({
         businessHours: hours,
         location,
-        // ピンを動かした場合も保存後のURLで位置が再現できるようにする
+        // URLが空のときは、ピンの座標からURLを作って保存する
         mapUrl: mapUrl || (location ? buildGoogleMapUrl(location) : ''),
       });
-      setSavedAt(new Date().toISOString());
+      setSaved(true);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : '保存に失敗しました');
     } finally {
@@ -113,28 +126,28 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
       footer={
         <>
           <Flex w="100%" justify="flex-end" align="center" gap="16px" pr="40px" pb="24px">
-            <Box minH="20px">
-              {saveError && (
-                <Text color="#b22222" fontSize="12px">
-                  {saveError}
-                </Text>
-              )}
-              {savedAt && (
-                <Text color="#157a3f" fontSize="13px">
-                  ✔ 保存しました
-                </Text>
-              )}
-            </Box>
-            <Box w="180px" css={{ '& button': { width: '100%' } }}>
-              <ShopButton label={saving ? '保存中…' : '保存'} onClick={handleSave} disabled={saving} />
-            </Box>
+              <Box minH="20px">
+            {saveError && (
+              <Text color="#b22222" fontSize="12px">
+                {saveError}
+              </Text>
+            )}
+            {saved && (
+              <Text color="#157a3f" fontSize="13px">
+                ✔ 保存しました
+              </Text>
+            )}
+              </Box>
+              <Box w="180px" css={{ '& button': { width: '100%' } }}>
+                <ShopButton label={saving ? '保存中…' : '保存'} onClick={handleSave} disabled={saving} />
+              </Box>
           </Flex>
         </>
       }
       content={
         <Stack gap="32px">
           <Box as="section">
-            <SectionTitle>営業情報</SectionTitle>
+            <SectionTitle title="営業情報" />
             <Grid templateColumns={{ base: 'repeat(4, 1fr)', md: 'repeat(7, 1fr)' }} gap="12px">
               {WEEKDAYS.map(({ key, label }) => {
                 const hour = hours.find((h) => h.day === key);
@@ -156,7 +169,7 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
           </Box>
 
           <Box as="section">
-            <SectionTitle>マップ情報</SectionTitle>
+            <SectionTitle title="マップ情報" />
             <Grid templateColumns="1fr auto" gap="12px" alignItems="start">
               <TextField
                 label="GoogleマップのURL"
@@ -194,7 +207,7 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
                       eventHandlers={{
                         dragend: (e) => {
                           const { lat, lng } = e.target.getLatLng();
-                          movePin({ lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) });
+                          movePin(roundLatLng(lat, lng));
                         },
                       }}
                     />
@@ -221,9 +234,9 @@ const MapForm = ({ shop, onSave, onLogout }: FormProps) => {
 };
 
 /** 「営業情報」「マップ情報」の見出し */
-const SectionTitle = ({ children }: { children: string }) => (
+const SectionTitle = ({ title }: { title: string }) => (
   <Text as="h2" fontSize="15px" fontWeight="bold" mt="8px" mb="16px">
-    {children}
+    {title}
   </Text>
 );
 
@@ -250,24 +263,30 @@ const DayCard = ({ label, hour, onChangeHours, onToggleHoliday }: DayCardProps) 
       placeholder="17:00~23:00"
       onChange={(e) => onChangeHours(e.target.value)}
       w="100%"
+      h="auto"
       p="6px"
+      border="none"
+      borderRadius="0"
+      focusRing="none"
       fontSize="14px"
       textAlign="center"
       bg="transparent"
-      outline="none"
-      _disabled={{ color: '#bbb', textDecoration: 'line-through' }}
+      _disabled={{ color: '#bbb', textDecoration: 'line-through', opacity: 1 }}
     />
     <Button
       type="button"
+      variant="plain"
       onClick={onToggleHoliday}
       w="100%"
+      h="auto"
       p="6px"
+      borderRadius="0"
       borderTopWidth="1px"
       borderColor={hour.isHoliday ? '#555' : '#ddd'}
       bg={hour.isHoliday ? 'white' : '#fafafa'}
       color={hour.isHoliday ? '#e00' : '#6b7380'}
       fontSize={hour.isHoliday ? '15px' : '11px'}
-      cursor="pointer"
+      fontWeight="normal"
     >
       {hour.isHoliday ? '定休日' : '定休日にする'}
     </Button>
@@ -283,9 +302,10 @@ const FlyTo = ({ location }: { location: LatLng | null }) => {
   return null;
 };
 
+/** 地図をクリックした場所にピンを移動 */
 const ClickToMove = ({ onClick }: { onClick: (latLng: LatLng) => void }) => {
   useMapEvents({
-    click: (e) => onClick({ lat: Number(e.latlng.lat.toFixed(6)), lng: Number(e.latlng.lng.toFixed(6)) }),
+    click: (e) => onClick(roundLatLng(e.latlng.lat, e.latlng.lng)),
   });
   return null;
 };

@@ -1,11 +1,16 @@
+import { MAX_LATITUDE, MAX_LONGITUDE } from '../constants';
 import type { LatLng } from '../types';
 
 /**
  * GoogleマップのURLから緯度・経度を取り出す。
+ * 対応する形式の例:
+ *  - https://www.google.com/maps/place/.../@35.6467,139.7101,17z/...   (@緯度,経度)
+ *  - https://www.google.com/maps/place/...!3d35.6467!4d139.7101...     (!3d緯度!4d経度 ← 店舗ピンの正確な位置)
+ *  - https://www.google.com/maps?q=35.6467,139.7101                     (q= / query= / ll= / center=)
  * 短縮URL（maps.app.goo.gl）はブラウザ側で展開できないため null を返す。
  */
 export const parseGoogleMapUrl = (url: string): LatLng | null => {
-  const text = decodeURIComponent(url.trim());
+  const text = safeDecode(url.trim());
   if (!text) return null;
 
   const patterns: RegExp[] = [
@@ -28,20 +33,22 @@ export const parseGoogleMapUrl = (url: string): LatLng | null => {
 /** 短縮URLかどうか（エラーメッセージの出し分け用） */
 export const isShortGoogleMapUrl = (url: string): boolean => /maps\.app\.goo\.gl|goo\.gl\/maps/.test(url);
 
-const isValidLatLng = (lat: number, lng: number) =>
-  Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-
-/** 経路案内（Googleマップの徒歩ルート）のURLを作る */
-export const buildDirectionsUrl = (destination: LatLng, origin?: LatLng): string => {
-  const params = new URLSearchParams({
-    api: '1',
-    destination: `${destination.lat},${destination.lng}`,
-    travelmode: 'walking',
-  });
-  if (origin) params.set('origin', `${origin.lat},${origin.lng}`);
-  return `https://www.google.com/maps/dir/?${params.toString()}`;
-};
-
 /** 座標からGoogleマップのURLを作る（ピン調整後の保存用） */
 export const buildGoogleMapUrl = ({ lat, lng }: LatLng): string =>
   `https://www.google.com/maps?q=${lat},${lng}`;
+
+/** 地球上にあり得る緯度・経度かどうか */
+const isValidLatLng = (lat: number, lng: number) =>
+  Number.isFinite(lat) &&
+  Number.isFinite(lng) &&
+  Math.abs(lat) <= MAX_LATITUDE &&
+  Math.abs(lng) <= MAX_LONGITUDE;
+
+/** %E3 のような記号を元の文字に戻す（壊れたURLでもエラーにしない） */
+const safeDecode = (text: string): string => {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+};
