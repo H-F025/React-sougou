@@ -2,11 +2,7 @@
  * ログイン情報の初期データ（仮データ）
  * ※ 仮データのため、パスワードを平文で持っています。
  */
-import type { AdminAccount, ShopAccount } from '../types';
-
-export const DUMMY_ADMINS: AdminAccount[] = [
-  { id: 'AD-001', name: '田中', email: 'admin@example.com', password: 'admin1234' },
-];
+import type { ShopAccount } from '../types';
 
 export const DUMMY_SHOP_ACCOUNTS: ShopAccount[] = [
   { shopId: 'A-001', email: 'yakitori@example.com', password: 'password123' },
