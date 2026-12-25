@@ -58,8 +58,8 @@ export const ListPage = () => {
       setPage(1);
     };
 
-  const handleLogout = () => {
-    logoutAdmin();
+  const handleLogout = async () => {
+    await logoutAdmin();
     navigate('/admin/login');
   };
 
