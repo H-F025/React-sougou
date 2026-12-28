@@ -79,8 +79,8 @@ export const BasicPage = () => {
       key={shop.id}
       shop={shop}
       onSave={save}
-      onLogout={() => {
-        logoutShop();
+      onLogout={async () => {
+        await logoutShop();
         navigate('/shop/login');
       }}
     />

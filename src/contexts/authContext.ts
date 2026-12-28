@@ -16,7 +16,7 @@ export type AuthContextValue = {
   signUpShop: (input: ShopSignUpInput) => Promise<void>;
   /** 管理者が登録したログイン情報を発行し、仮パスワードを返す */
   issueShopAccount: (shopId: string, email: string) => string;
-  logoutShop: () => void;
+  logoutShop: () => Promise<void>;
   logoutAdmin: () => Promise<void>;
 };
 
