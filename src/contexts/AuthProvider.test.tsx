@@ -2,11 +2,13 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
+import { loginShopApi } from '../api/myShopApi';
 import { useAuth } from '../hooks/useAuth';
 import { AuthProvider } from './AuthProvider';
 import { ShopProvider } from './ShopProvider';
 
 vi.mock('../api/adminApi'); // API を偽物にする
+vi.mock('../api/myShopApi');
 
 const tanaka = { adminId: '1', name: '田中' };
 
@@ -90,5 +92,25 @@ describe('管理者のログイン', () => {
     await act(() => result.current.logoutAdmin());
 
     expect(result.current.adminSession).toBeNull();
+  });
+});
+
+describe('店舗のログイン', () => {
+  test('ログイン成功：店舗IDが入る', async () => {
+    vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
+    const result = await openPage();
+
+    await act(() => result.current.loginShop('yakitori@example.com', 'password123'));
+
+    expect(loginShopApi).toHaveBeenCalledWith('yakitori@example.com', 'password123');
+    expect(result.current.shopSession).toEqual({ shopId: 'A-001' });
+  });
+
+  test('審査中：Error を投げ、未ログインのまま', async () => {
+    vi.mocked(loginShopApi).mockRejectedValue(new Error('現在審査中のため、まだログインできません'));
+    const result = await openPage();
+
+    await expect(result.current.loginShop('zirou@example.com', 'password123')).rejects.toThrow('現在審査中');
+    expect(result.current.shopSession).toBeNull();
   });
 });

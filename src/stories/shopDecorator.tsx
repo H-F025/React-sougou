@@ -1,11 +1,10 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import type { Decorator } from '@storybook/react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
-import { AuthProvider } from '../contexts/AuthProvider';
-import { ShopProvider } from '../contexts/ShopProvider';
-import { useAuth } from '../hooks/useAuth';
-import { useShopContext } from '../hooks/useShopContext';
+import { AuthContext } from '../contexts/authContext';
+import { ShopContext } from '../contexts/ShopContext';
+import { DUMMY_SHOPS } from '../data/dummyShops';
 import { customTheme } from '../theme';
 import type { Shop } from '../types';
 
@@ -14,26 +13,50 @@ export type ShopLoginParams = {
   patch?: Partial<Shop>;
 };
 
-const DEMO_PASSWORD = 'password123';
+/** 店舗画面のストーリーでは使わない関数 */
+const notUsed = (): never => {
+  throw new Error('ストーリーでは使えません');
+};
 
-type AutoShopLoginProps = ShopLoginParams & { page: ReactNode };
+type StoryProvidersProps = ShopLoginParams & { page: ReactNode };
 
-const AutoShopLogin = ({ email, patch, page }: AutoShopLoginProps) => {
-  const { shopSession, loginShop } = useAuth();
-  const { updateShop } = useShopContext();
-  const [ready, setReady] = useState(false);
+/** API の代わりに、ダミーデータの店舗でログインした状態にする */
+const StoryProviders = ({ email, patch, page }: StoryProvidersProps) => {
+  const [shop, setShop] = useState<Shop>(() => ({
+    ...(DUMMY_SHOPS.find((s) => s.email === email) ?? DUMMY_SHOPS[0]),
+    ...patch,
+  }));
 
-  useEffect(() => {
-    if (!shopSession) {
-      loginShop(email, DEMO_PASSWORD).catch(() => {});
-      return;
-    }
-    if (ready) return;
-    if (patch) updateShop(shopSession.shopId, patch);
-    setReady(true);
-  }, [shopSession, loginShop, updateShop, email, patch, ready]);
-
-  return ready ? <>{page}</> : null;
+  return (
+    <ShopContext.Provider
+      value={{
+        shops: [shop],
+        getShop: (id) => (id === shop.id ? shop : undefined),
+        updateShop: (_id, next) => setShop((prev) => ({ ...prev, ...next })),
+        loadShops: notUsed,
+        loadShop: notUsed,
+        createShop: notUsed,
+        deleteShop: notUsed,
+        approveShop: notUsed,
+      }}
+    >
+      <AuthContext.Provider
+        value={{
+          shopSession: { shopId: shop.id },
+          adminSession: null,
+          authLoading: false,
+          loginShop: notUsed,
+          loginAdmin: notUsed,
+          signUpShop: notUsed,
+          issueShopAccount: notUsed,
+          logoutShop: async () => {},
+          logoutAdmin: async () => {},
+        }}
+      >
+        {page}
+      </AuthContext.Provider>
+    </ShopContext.Provider>
+  );
 };
 
 export const withShopLogin =
@@ -42,17 +65,9 @@ export const withShopLogin =
     const { email, patch } = (parameters.shopLogin ?? { email: 'yakitori@example.com' }) as ShopLoginParams;
     return (
       <ChakraProvider value={customTheme}>
-        <ShopProvider
-          app={
-            <AuthProvider
-              app={
-                <MemoryRouter initialEntries={[path]}>
-                  <AutoShopLogin email={email} patch={patch} page={<Story />} />
-                </MemoryRouter>
-              }
-            />
-          }
-        />
+        <MemoryRouter initialEntries={[path]}>
+          <StoryProviders email={email} patch={patch} page={<Story />} />
+        </MemoryRouter>
       </ChakraProvider>
     );
   };
