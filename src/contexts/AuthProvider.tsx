@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
 import { TEMP_PASSWORD_LENGTH } from '../constants';
-import { DUMMY_ADMINS, DUMMY_SHOP_ACCOUNTS } from '../data/dummyAccounts';
+import { DUMMY_SHOP_ACCOUNTS } from '../data/dummyAccounts';
 import { useShopContext } from '../hooks/useShopContext';
 import type { AdminSession, ShopAccount, ShopSession, ShopSignUpInput } from '../types';
 import { AuthContext } from './authContext';
@@ -21,6 +22,15 @@ export const AuthProvider = ({ app }: Props) => {
   const [shopAccounts, setShopAccounts] = useState<ShopAccount[]>(DUMMY_SHOP_ACCOUNTS);
   const [shopSession, setShopSession] = useState<ShopSession | null>(null);
   const [adminSession, setAdminSession] = useState<AdminSession | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  // 再読み込みした時に、Cookie が残っていればログイン状態を戻す
+  useEffect(() => {
+    fetchAdminApi()
+      .then(setAdminSession)
+      .catch(() => {}) // 未ログインなら何もしない
+      .finally(() => setAuthLoading(false));
+  }, []);
 
   /** ログイン情報を追加（同じメールアドレスの古い情報は消す） */
   const addAccount = (account: ShopAccount) => {
@@ -39,9 +49,7 @@ export const AuthProvider = ({ app }: Props) => {
   };
 
   const loginAdmin = async (email: string, password: string) => {
-    const admin = DUMMY_ADMINS.find((a) => a.email === email && a.password === password);
-    if (!admin) throw new Error('メールアドレスまたはパスワードが正しくありません');
-    setAdminSession({ adminId: admin.id, name: admin.name });
+    setAdminSession(await loginAdminApi(email, password));
   };
 
   const signUpShop = async (input: ShopSignUpInput) => {
@@ -58,13 +66,17 @@ export const AuthProvider = ({ app }: Props) => {
   };
 
   const logoutShop = () => setShopSession(null);
-  const logoutAdmin = () => setAdminSession(null);
+  const logoutAdmin = async () => {
+    await logoutAdminApi().catch(() => {}); // 失敗しても画面はログアウトする
+    setAdminSession(null);
+  };
 
   return (
     <AuthContext.Provider
       value={{
         shopSession,
         adminSession,
+        authLoading,
         loginShop,
         loginAdmin,
         signUpShop,

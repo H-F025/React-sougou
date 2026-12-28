@@ -8,13 +8,24 @@ import { playwright } from '@vitest/browser-playwright';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: { '/api': 'http://localhost:8080' },
+  },
   test: {
     projects: [
+      // 普通のテスト（*.test.ts / *.test.tsx）
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'jsdom',
+          include: ['src/**/*.test.{ts,tsx}'],
+        },
+      },
+      // Storybook のテスト
       {
         extends: true,
         plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
           storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
         ],
         test: {

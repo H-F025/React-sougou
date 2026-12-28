@@ -1,6 +1,5 @@
-import { useState, type ComponentProps } from 'react';
 import preview from '../../../.storybook/preview';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { fn } from 'storybook/test';
 import { ChakraProvider } from '@chakra-ui/react';
 import { Toggle } from './Toggle';
 import { customTheme } from '../../theme';

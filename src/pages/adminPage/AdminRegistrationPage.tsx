@@ -82,8 +82,8 @@ export const AdminRegistrationPage = () => {
     <AdminLayout
       title={isEdit ? `提携店舗 編集・${id}` : '提携店舗 新規登録'}
       adminName={adminSession?.name ?? ''}
-      onLogout={() => {
-        logoutAdmin();
+      onLogout={async () => {
+        await logoutAdmin();
         navigate('/admin/login');
       }}
       content={

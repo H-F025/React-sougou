@@ -19,7 +19,8 @@ import { DetailPage } from './pages/adminPage/DetailPage';
 
 /** ログインしていない / 権限が違う場合はログイン画面へ */
 const RequireRole = ({ role, page }: { role: Role; page: ReactNode }) => {
-  const { shopSession, adminSession } = useAuth();
+  const { shopSession, adminSession, authLoading } = useAuth();
+  if (authLoading) return <p className="page-loading">読み込み中…</p>;
   const loggedIn = role === 'shop' ? shopSession : adminSession;
   if (!loggedIn) {
     return <Navigate to={role === 'shop' ? '/shop/login' : '/admin/login'} replace />;

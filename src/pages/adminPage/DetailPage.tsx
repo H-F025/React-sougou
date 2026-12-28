@@ -41,8 +41,8 @@ export const DetailPage = () => {
       title={`店舗詳細・${id}`}
       backTo="/admin/list"
       adminName={adminSession?.name ?? ''}
-      onLogout={() => {
-        logoutAdmin();
+      onLogout={async () => {
+        await logoutAdmin();
         navigate('/admin/login');
       }}
       content={
