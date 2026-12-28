@@ -12,8 +12,8 @@ export const HomePage = () => {
   const navigate = useNavigate();
   const { shop, changeSeatUsage } = useShop();
 
-  const handleLogout = () => {
-    logoutShop();
+  const handleLogout = async () => {
+    await logoutShop();
     navigate('/shop/login');
   };
 

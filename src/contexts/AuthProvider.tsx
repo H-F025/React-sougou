@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
 import { TEMP_PASSWORD_LENGTH } from '../constants';
-import { loginShopApi } from '../api/myShopApi';
+import { loginShopApi, logoutShopApi } from '../api/myShopApi';
 import { useShopContext } from '../hooks/useShopContext';
 import type { AdminSession, ShopSession, ShopSignUpInput } from '../types';
 import { AuthContext } from './authContext';
@@ -47,7 +47,10 @@ export const AuthProvider = ({ app }: Props) => {
 
   const issueShopAccount = () => generateTempPassword();
 
-  const logoutShop = () => setShopSession(null);
+  const logoutShop = async () => {
+    await logoutShopApi().catch(() => {}); // 失敗しても画面はログアウトする
+    setShopSession(null);
+  };
   const logoutAdmin = async () => {
     await logoutAdminApi().catch(() => {}); // 失敗しても画面はログアウトする
     setAdminSession(null);

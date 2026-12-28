@@ -27,8 +27,8 @@ export const SeatPage = () => {
       key={shop.id}
       shop={shop}
       onSave={saveSeatTypes}
-      onLogout={() => {
-        logoutShop();
+      onLogout={async () => {
+        await logoutShop();
         navigate('/shop/login');
       }}
     />

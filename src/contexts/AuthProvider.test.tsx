@@ -2,7 +2,7 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
-import { loginShopApi } from '../api/myShopApi';
+import { loginShopApi, logoutShopApi } from '../api/myShopApi';
 import { useAuth } from '../hooks/useAuth';
 import { AuthProvider } from './AuthProvider';
 import { ShopProvider } from './ShopProvider';
@@ -111,6 +111,35 @@ describe('店舗のログイン', () => {
     const result = await openPage();
 
     await expect(result.current.loginShop('zirou@example.com', 'password123')).rejects.toThrow('現在審査中');
+    expect(result.current.shopSession).toBeNull();
+  });
+});
+
+describe('店舗のログアウト', () => {
+  /** 店舗でログインした状態にする */
+  const openAsShop = async () => {
+    vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
+    const result = await openPage();
+    await act(() => result.current.loginShop('yakitori@example.com', 'password123'));
+    return result;
+  };
+
+  test('API を呼び、未ログインに戻る', async () => {
+    vi.mocked(logoutShopApi).mockResolvedValue(undefined);
+    const result = await openAsShop();
+
+    await act(() => result.current.logoutShop());
+
+    expect(logoutShopApi).toHaveBeenCalled();
+    expect(result.current.shopSession).toBeNull();
+  });
+
+  test('通信に失敗：画面は未ログインに戻る', async () => {
+    vi.mocked(logoutShopApi).mockRejectedValue(new Error('通信に失敗しました'));
+    const result = await openAsShop();
+
+    await act(() => result.current.logoutShop());
+
     expect(result.current.shopSession).toBeNull();
   });
 });
