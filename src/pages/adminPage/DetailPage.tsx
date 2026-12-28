@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Info } from '../../Components/admin/Info';
 import { AdminButton } from '../../Components/common/AdminButton';
@@ -13,10 +13,17 @@ import './DetailPage.css';
 export const DetailPage = () => {
   const { id = '' } = useParams();
   const { adminSession, logoutAdmin } = useAuth();
-  const { getShop, approveShop, deleteShop } = useShopContext();
+  const { getShop, loadShop, approveShop, deleteShop } = useShopContext();
   const navigate = useNavigate();
 
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadShop(id)
+      .catch((e) => setError(e instanceof Error ? e.message : '読み込みに失敗しました'))
+      .finally(() => setLoading(false));
+  }, [id, loadShop]);
 
   // Context の最新データから取り出す（承認するとすぐ表示が変わる）
   const shop = getShop(id);
@@ -48,9 +55,10 @@ export const DetailPage = () => {
       content={
         <>
           {error && <p className="form-error">{error}</p>}
-          {!shop && <p className="page-loading">店舗が見つかりません</p>}
+          {loading && <p className="page-loading">読み込み中…</p>}
+          {!loading && !shop && !error && <p className="page-loading">店舗が見つかりません</p>}
 
-          {shop && (
+          {!loading && shop && (
             <div className="detail-grid">
               <section className="card">
                 <h2 className="card__title">店舗基本情報</h2>
