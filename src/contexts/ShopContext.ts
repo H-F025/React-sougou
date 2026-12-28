@@ -6,6 +6,8 @@ export type ShopContextValue = {
   shops: Shop[];
   /** 1店舗を取得（見つからなければ undefined） */
   getShop: (id: string) => Shop | undefined;
+  /** API から返った店舗を入れ替える（なければ追加する） */
+  storeShop: (shop: Shop) => void;
   /** A004全店舗を読み込む */
   loadShops: () => Promise<void>;
   /** A005 1店舗を読み込んで返す */

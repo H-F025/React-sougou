@@ -1,4 +1,4 @@
-import type { ShopSession } from '../types';
+import type { Shop, ShopSession } from '../types';
 import { request } from './client';
 
 /** A011 店舗ログイン */
@@ -7,3 +7,6 @@ export const loginShopApi = (email: string, password: string) =>
 
 /** A012 店舗ログアウト */
 export const logoutShopApi = () => request<void>('POST', '/shop/logout');
+
+/** A013 自店舗情報取得（未ログインなら Error） */
+export const fetchMyShopApi = () => request<Shop>('GET', '/shop');
