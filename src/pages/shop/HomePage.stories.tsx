@@ -20,7 +20,7 @@ export const Default: Story = {};
 
 export const Full: Story = {
   parameters: {
-    shopLogin: { email: 'nocturne@example.com' } satisfies ShopLoginParams,
+    shopLogin: { email: 'eight@example.com' } satisfies ShopLoginParams,
   },
 };
 

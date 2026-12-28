@@ -30,7 +30,7 @@ export const LoginPage = () => {
           }
         />
         <p className="demo-note">
-          デモ: yakitori@example.com / password123（審査中: minato@example.com）
+          デモ: yakitori@example.com / password123（審査中: zirou@example.com）
         </p>
       </div>
     </div>
