@@ -93,8 +93,9 @@ describe('管理者のログイン', () => {
 
     expect(result.current.adminSession).toBeNull();
   });
+});
 
-  describe('店舗のログイン', () => {
+describe('店舗のログイン', () => {
   test('ログイン成功：店舗IDが入る', async () => {
     vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
     const result = await openPage();
@@ -112,5 +113,4 @@ describe('管理者のログイン', () => {
     await expect(result.current.loginShop('zirou@example.com', 'password123')).rejects.toThrow('現在審査中');
     expect(result.current.shopSession).toBeNull();
   });
-});
 });
