@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { AdminShopInput, Shop } from '../types';
+import type { AdminShopInput, SeatType, Shop } from '../types';
 
 export type ShopContextValue = {
   /** 全店舗 */
@@ -16,6 +16,8 @@ export type ShopContextValue = {
   createShop: (input: AdminShopInput, accountStatus?: Shop['accountStatus']) => Shop;
   /** 店舗情報を更新（基本情報・営業情報・座席など共通） */
   updateShop: (id: string, patch: Partial<Shop>) => void;
+  /** A016 座席をまとめて保存し、保存後の店舗を返す */
+  saveSeatTypes: (seatTypes: SeatType[]) => Promise<Shop>;
   /** 店舗を削除 */
   deleteShop: (id: string) => void;
   /** 審査を承認（審査中 → 登録済み） */

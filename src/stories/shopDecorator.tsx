@@ -34,6 +34,11 @@ const StoryProviders = ({ email, patch, page }: StoryProvidersProps) => {
         getShop: (id) => (id === shop.id ? shop : undefined),
         storeShop: setShop,
         updateShop: (_id, next) => setShop((prev) => ({ ...prev, ...next })),
+        saveSeatTypes: async (seatTypes) => {
+          const next = { ...shop, seatTypes, seatsUpdatedAt: new Date().toISOString() };
+          setShop(next);
+          return next;
+        },
         loadShops: notUsed,
         loadShop: notUsed,
         createShop: notUsed,
