@@ -1,7 +1,8 @@
 import { useCallback, useState, type ReactNode } from 'react';
+import { saveSeatTypesApi } from '../api/myShopApi';
 import { fetchShopApi, fetchShopsApi } from '../api/shopsApi';
 import { DEFAULT_BUSINESS_HOURS, SHOP_ID_DIGITS } from '../constants';
-import type { AdminShopInput, Shop } from '../types';
+import type { AdminShopInput, SeatType, Shop } from '../types';
 import { ShopContext } from './ShopContext';
 
 type Props = {
@@ -78,6 +79,12 @@ export const ShopProvider = ({ app }: Props) => {
     );
   };
 
+  const saveSeatTypes = async(seatTypes: SeatType[]) => {
+    const shop = await saveSeatTypesApi(seatTypes);
+    storeShop(shop);
+    return shop;
+  };
+
   const deleteShop = (id: string) => {
     setShops((prev) => prev.filter((s) => s.id !== id));
   };
@@ -96,6 +103,7 @@ export const ShopProvider = ({ app }: Props) => {
         loadShop,
         createShop,
         updateShop,
+        saveSeatTypes,
         deleteShop,
         approveShop,
       }}

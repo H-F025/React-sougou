@@ -37,7 +37,7 @@ export const SeatPage = () => {
 
 type FormProps = {
   shop: Shop;
-  onSave: (seatTypes: SeatType[]) => void;
+  onSave: (seatTypes: SeatType[]) => Promise<Shop>;
   onLogout: () => void;
 };
 
@@ -62,14 +62,14 @@ const SeatForm = ({ shop, onSave, onLogout }: FormProps) => {
     setDraft((list) => list.map((s) => (s.id === id ? { ...s, total: clampCount(total) } : s)));
 
   /** 保存の共通処理 */
-  const persist = (seatTypes: SeatType[], doneMessage: string) => {
+  const persist = async(seatTypes: SeatType[], doneMessage: string) => {
     setSaving(true);
     setError('');
     try {
       // 0席になったタイプは削除する
       const cleaned = seatTypes.filter((s) => s.total > 0);
-      onSave(cleaned);
-      setDraft(cleaned);
+      const saved = await onSave(cleaned);
+      setDraft(saved.seatTypes);
       setMessage(doneMessage);
     } catch (err) {
       setError(err instanceof Error ? err.message : '保存に失敗しました');

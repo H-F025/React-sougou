@@ -9,7 +9,7 @@ import { useShopContext } from './useShopContext';
  */
 export const useShop = () => {
   const { shopSession } = useAuth();
-  const { getShop, updateShop } = useShopContext();
+  const { getShop, updateShop, saveSeatTypes } = useShopContext();
   const shopId = shopSession?.shopId ?? '';
 
   // Context の最新データから取り出す（見つからなければ null）
@@ -27,11 +27,6 @@ export const useShop = () => {
     const seatTypes = shop.seatTypes.map((s) =>
       s.id === seatTypeId ? { ...s, inUse: Math.min(s.total, Math.max(0, s.inUse + delta)) } : s,
     );
-    save({ seatTypes, seatsUpdatedAt: new Date().toISOString() });
-  };
-
-  /** 座席構成の保存 */
-  const saveSeatTypes = (seatTypes: Shop['seatTypes']) => {
     save({ seatTypes, seatsUpdatedAt: new Date().toISOString() });
   };
 

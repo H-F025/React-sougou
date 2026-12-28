@@ -9,6 +9,8 @@ export const request = async <T>(method: Method, path: string, body?: unknown): 
     credentials: 'include', // ログインの Cookie を送る
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    throw new Error('サーバーに接続できません。時間をおいてもう一度お試しください');
   });
 
   if (!res.ok) {
