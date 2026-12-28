@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { AdminButton } from '../../Components/common/AdminButton';
 import { TextField } from '../../Components/common/TextField';
@@ -18,6 +18,14 @@ type Created = {
 
 const emptyForm: AdminShopInput = { name: '', managerName: '', email: '', phone: '', address: '' };
 
+const toForm = (shop: Shop): AdminShopInput => ({
+  name: shop.name,
+  managerName: shop.managerName,
+  email: shop.email,
+  phone: shop.phone,
+  address: shop.address,
+});
+
 const validate = (form: AdminShopInput): Errors => {
   const errors: Errors = {};
   if (!form.name) errors.name = '店舗名を入力してください';
@@ -33,26 +41,25 @@ export const AdminRegistrationPage = () => {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const { adminSession, logoutAdmin, issueShopAccount } = useAuth();
-  const { getShop, createShop, updateShop } = useShopContext();
+  const { loadShop, createShop, updateShop } = useShopContext();
   const navigate = useNavigate();
 
-  const editingShop = id ? getShop(id) : undefined;
-
   // 編集時は既存データを初期値にする
-  const [form, setForm] = useState<AdminShopInput>(() =>
-    editingShop
-      ? {
-          name: editingShop.name,
-          managerName: editingShop.managerName,
-          email: editingShop.email,
-          phone: editingShop.phone,
-          address: editingShop.address,
-        }
-      : emptyForm,
-  );
+  const [form, setForm] = useState<AdminShopInput>(emptyForm);
+  const [loading, setLoading] = useState(isEdit);
+  const [loadError, setLoadError] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [submitError, setSubmitError] = useState('');
   const [created, setCreated] = useState<Created | null>(null);
+
+  // 編集時は、読み込んだ店舗をフォームに入れる
+  useEffect(() => {
+    if (!id) return;
+    loadShop(id)
+      .then((shop) => setForm(toForm(shop)))
+      .catch((e) => setLoadError(e instanceof Error ? e.message : '読み込みに失敗しました'))
+      .finally(() => setLoading(false));
+  }, [id, loadShop]);
 
   const update = (key: keyof AdminShopInput) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -88,8 +95,10 @@ export const AdminRegistrationPage = () => {
       }}
       content={
         <>
-          {isEdit && !editingShop ? (
-            <p className="page-loading">店舗が見つかりません</p>
+          {loading ? (
+            <p className="page-loading">読み込み中…</p>
+          ) : loadError ? (
+            <p className="form-error">{loadError}</p>
           ) : created ? (
             <div className="card card--narrow">
               <h2 className="card__title">✔ 提携店舗を登録しました</h2>

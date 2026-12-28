@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Status } from '../../Components/admin/Status';
 import { VacancyCell } from '../../Components/admin/VacancyCell';
@@ -19,8 +19,17 @@ const COLUMNS = ['店舗ID', '店舗名', 'ジャンル', '所在地', '登録�
 /** 提携店舗一覧表示画面 */
 export const ListPage = () => {
   const { adminSession, logoutAdmin } = useAuth();
-  const { shops } = useShopContext();
+  const { shops, loadShops } = useShopContext();
   const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    loadShops()
+      .catch((e) => setLoadError(e instanceof Error ? e.message : '読み込みに失敗しました'))
+      .finally(() => setLoading(false));
+  }, [loadShops]);
 
   const [keyword, setKeyword] = useState('');
   const [area, setArea] = useState('all');
@@ -69,6 +78,18 @@ export const ListPage = () => {
     unpublished: shops.filter((s) => !s.isPublished).length,
     incomplete: shops.filter((s) => !isShopInfoCompleted(s)).length,
   };
+    if (loading || loadError) {
+    return (
+      <AdminLayout
+        title="リスト"
+        adminName={adminSession?.name ?? '管理者'}
+        onLogout={handleLogout}
+        content={
+          loadError ? <p className="form-error">{loadError}</p> : <p className="page-loading">読み込み中…</p>
+        }
+      />
+    );
+  }
 
   return (
     <AdminLayout
