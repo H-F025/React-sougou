@@ -2,8 +2,10 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
-import { loginShopApi, logoutShopApi } from '../api/myShopApi';
+import { DUMMY_SHOPS } from '../data/dummyShops';
+import { fetchMyShopApi, loginShopApi, logoutShopApi } from '../api/myShopApi';
 import { useAuth } from '../hooks/useAuth';
+import { useShopContext } from '../hooks/useShopContext';
 import { AuthProvider } from './AuthProvider';
 import { ShopProvider } from './ShopProvider';
 
@@ -11,6 +13,7 @@ vi.mock('../api/adminApi'); // API を偽物にする
 vi.mock('../api/myShopApi');
 
 const tanaka = { adminId: '1', name: '田中' };
+const taro = DUMMY_SHOPS[0]; // A-001
 
 type WrapperProps = { children: ReactNode };
 const wrapper = ({ children }: WrapperProps) => <ShopProvider app={<AuthProvider app={children} />} />;
@@ -24,6 +27,7 @@ const openPage = async () => {
 
 beforeEach(() => {
   vi.mocked(fetchAdminApi).mockRejectedValue(new Error('ログインしてください')); // 最初は未ログイン
+  vi.mocked(fetchMyShopApi).mockRejectedValue(new Error('ログインしてください'));
 });
 
 afterEach(() => {
@@ -99,6 +103,7 @@ describe('店舗のログイン', () => {
   test('ログイン成功：店舗IDが入る', async () => {
     vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
     const result = await openPage();
+    vi.mocked(fetchMyShopApi).mockResolvedValue(taro);
 
     await act(() => result.current.loginShop('yakitori@example.com', 'password123'));
 
@@ -120,6 +125,7 @@ describe('店舗のログアウト', () => {
   const openAsShop = async () => {
     vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
     const result = await openPage();
+    vi.mocked(fetchMyShopApi).mockResolvedValue(taro);
     await act(() => result.current.loginShop('yakitori@example.com', 'password123'));
     return result;
   };
@@ -141,5 +147,34 @@ describe('店舗のログアウト', () => {
     await act(() => result.current.logoutShop());
 
     expect(result.current.shopSession).toBeNull();
+  });
+});
+
+describe('自店舗の取得', () => {
+  /** 店舗のデータも確認できるように、ShopContext も一緒に取り出す */
+  const openShopPage = async () => {
+    const { result } = renderHook(() => ({auth: useAuth(), shops: useShopContext() }), { wrapper });
+    await waitFor(() => expect(result.current.auth.authLoading).toBe(false));
+    return result;
+  };
+
+  test('ログイン成功：自分の店舗が入る', async () => {
+    const result = await openShopPage();
+    vi.mocked(loginShopApi).mockResolvedValue({ shopId: 'A-001' });
+    vi.mocked(fetchMyShopApi).mockResolvedValue(taro);
+
+    await act(() => result.current.auth.loginShop('yakitori@example.com', 'password123'));
+
+    expect(result.current.shops.getShop('A-001')).toEqual(taro);
+  });
+
+  test('再読み込み：ログイン状態と店舗のデータを戻す', async () => {
+    vi.mocked(fetchMyShopApi).mockResolvedValue(taro);
+
+    const result = await openShopPage();
+
+    expect(result.current.auth.shopSession).toEqual({ shopId: 'A-001' });
+    expect(result.current.shops.getShop('A-001')).toEqual(taro);
+    expect(result.current.auth.adminSession).toBeNull(); // 管理者は未ログインのまま
   });
 });

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { fetchAdminApi, loginAdminApi, logoutAdminApi } from '../api/adminApi';
 import { TEMP_PASSWORD_LENGTH } from '../constants';
-import { loginShopApi, logoutShopApi } from '../api/myShopApi';
+import { fetchMyShopApi, loginShopApi, logoutShopApi } from '../api/myShopApi';
 import { useShopContext } from '../hooks/useShopContext';
 import type { AdminSession, ShopSession, ShopSignUpInput } from '../types';
 import { AuthContext } from './authContext';
@@ -17,22 +17,30 @@ const generateTempPassword = (): string => {
 };
 
 export const AuthProvider = ({ app }: Props) => {
-  const { createShop } = useShopContext();
+  const { createShop, storeShop } = useShopContext();
 
   const [shopSession, setShopSession] = useState<ShopSession | null>(null);
   const [adminSession, setAdminSession] = useState<AdminSession | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  // 再読み込みした時に、Cookie が残っていればログイン状態を戻す
+  // 再読み込みした時に、Cookie が残っていればログイン状態を戻す（未ログインなら何もしない）
   useEffect(() => {
-    fetchAdminApi()
+    const restoreAdmin = fetchAdminApi()
       .then(setAdminSession)
-      .catch(() => {}) // 未ログインなら何もしない
-      .finally(() => setAuthLoading(false));
-  }, []);
+      .catch(() => {});
+    const restoreShop = fetchMyShopApi()
+      .then((shop) => {
+        storeShop(shop);
+        setShopSession({ shopId: shop.id });
+      })
+      .catch(() => {});
+    Promise.all([restoreAdmin, restoreShop]).finally(() => setAuthLoading(false));
+  }, [storeShop]);
 
   const loginShop = async (email: string, password: string) => {
-    setShopSession(await loginShopApi(email, password));
+    const session = await loginShopApi(email, password);
+    storeShop(await fetchMyShopApi()); // 店舗で使うデータを入れる
+    setShopSession(session);
   };
 
   const loginAdmin = async (email: string, password: string) => {

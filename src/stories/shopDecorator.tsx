@@ -32,6 +32,7 @@ const StoryProviders = ({ email, patch, page }: StoryProvidersProps) => {
       value={{
         shops: [shop],
         getShop: (id) => (id === shop.id ? shop : undefined),
+        storeShop: setShop,
         updateShop: (_id, next) => setShop((prev) => ({ ...prev, ...next })),
         loadShops: notUsed,
         loadShop: notUsed,

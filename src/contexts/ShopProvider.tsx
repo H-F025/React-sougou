@@ -1,7 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { fetchShopApi, fetchShopsApi } from '../api/shopsApi';
 import { DEFAULT_BUSINESS_HOURS, SHOP_ID_DIGITS } from '../constants';
-import { DUMMY_SHOPS } from '../data/dummyShops';
 import type { AdminShopInput, Shop } from '../types';
 import { ShopContext } from './ShopContext';
 
@@ -18,7 +17,7 @@ const nextShopId = (shops: Shop[]): string => {
 };
 
 export const ShopProvider = ({ app }: Props) => {
-  const [shops, setShops] = useState<Shop[]>(DUMMY_SHOPS);
+  const [shops, setShops] = useState<Shop[]>([]);
 
   const getShop = (id: string) => shops.find((s) => s.id === id);
 
@@ -88,7 +87,19 @@ export const ShopProvider = ({ app }: Props) => {
   };
 
   return (
-    <ShopContext.Provider value={{ shops, getShop, loadShop, loadShops, createShop, updateShop, deleteShop, approveShop }}>
+    <ShopContext.Provider
+      value={{
+        shops,
+        getShop,
+        storeShop,
+        loadShops,
+        loadShop,
+        createShop,
+        updateShop,
+        deleteShop,
+        approveShop,
+      }}
+    >
       {app}
     </ShopContext.Provider>
   );
